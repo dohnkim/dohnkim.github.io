@@ -1,0 +1,101 @@
+baseURL: "https://blog.dhkim.info/"
+locale: "ko-kr"
+defaultContentLanguage: "ko"
+title: "NWP & NNN"
+theme: "PaperMod"
+
+# Legacy Jekyll URLs were case-sensitive (/RNN_Nino34/, /AJP/).
+# Keep that behaviour so new URLs and aliases stay consistent.
+disablePathToLower: true
+
+enableRobotsTXT: true
+enableEmoji: true
+pagination:
+  pagerSize: 10
+
+permalinks:
+  posts: "/:year/:month/:slug/"
+
+taxonomies:
+  tag: tags
+
+markup:
+  goldmark:
+    renderer:
+      # Posts contain 100+ raw HTML tags (<br>, <center>, <img>, <iframe>).
+      # Without this Goldmark strips them silently.
+      unsafe: true
+    extensions:
+      passthrough:
+        enable: true
+        delimiters:
+          # NOTE: $...$ is deliberately NOT a delimiter -- posts use bare $VAR
+          # shell variables extensively and would be mangled.
+          inline: [['\(', '\)']]
+          block:  [['\[', '\]'], ['$$', '$$']]
+  highlight:
+    style: "github-dark"
+    lineNos: false
+    noClasses: true
+    codeFences: true
+    guessSyntax: true
+  tableOfContents:
+    startLevel: 1
+    endLevel: 4
+
+outputs:
+  home: ["HTML", "RSS", "JSON"]
+
+params:
+  env: "production"
+  description: "Numerical Weather Prediction & Nature Neural Network"
+  author: "김동훈"
+  defaultTheme: "dark"
+  math: true
+
+  ShowReadingTime: false
+  ShowShareButtons: true
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowToc: true
+  TocOpen: false
+  ShowWordCount: false
+  hidemeta: false
+  comments: false
+
+  # carries over the masthead logo from the old Minimal Mistakes setup
+  label:
+    text: "NWP & NNN"
+    icon: "/images/dhkim_bw.jpeg"
+    iconHeight: 32
+
+  homeInfoParams:
+    Title: "NWP & NNN"
+    Content: "Numerical Weather Prediction & Nature Neural Network"
+
+  socialIcons:
+    - name: "github"
+      url: "https://github.com/dohnkim"
+    - name: "gitlab"
+      url: "https://gitlab.com/dohnkim"
+    - name: "link"
+      url: "http://www.dhkim.info"
+
+  assets:
+    favicon: "/favicon.ico"
+
+menu:
+  main:
+    - identifier: "archives"
+      name: "Archive"
+      url: "/archives/"
+      weight: 10
+    - identifier: "tags"
+      name: "Tag"
+      url: "/tags/"
+      weight: 20
+    - identifier: "search"
+      name: "Search"
+      url: "/search/"
+      weight: 30

@@ -1,0 +1,14 @@
+{{- /*
+  Server-side math rendering via Hugo's embedded KaTeX.
+  Output is MathML, so the published pages carry no runtime JS and no CDN
+  dependency -- unlike the old MathJax v2 setup pointed at the dead
+  cdn.mathjax.org host.
+*/ -}}
+{{- $opts := dict "output" "mathml" "displayMode" (eq .Type "block") -}}
+{{- with try (transform.ToMath .Inner $opts) -}}
+  {{- with .Err -}}
+    {{- errorf "math render failed at %s: %s" $.Position . -}}
+  {{- else -}}
+    {{- .Value -}}
+  {{- end -}}
+{{- end -}}
