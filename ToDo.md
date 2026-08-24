@@ -1,22 +1,40 @@
-남은 작업 — 승인이 필요합니다
+남은 작업
 
-1. ~~Jekyll 잔재 삭제~~ — 완료 (2026-08-24). `git rm -r`로 아래를 삭제했습니다.
-
-   _config.yml  Gemfile  Gemfile.lock  Rakefile  banner.js  package-lock.json
-   staticman.yml  _layouts/ _includes/ _sass/ _data/ _pages/ _posts/ _drafts/
-   index.html  404.html  about.md  LICENSE  assets/
-
-   삭제 후 `hugo --minify` 재빌드 및 CLAUDE.md의 검증 항목을 모두 통과했습니다
-   (이미지 75개 참조·누락 0, MMdata의 `<math>` 9개·다른 글 0개, 레거시 별칭 10개 모두 리다이렉트).
+1. ~~Jekyll 잔재 삭제~~ — 완료 (2026-08-24, 커밋 df1e1fe).
    원본은 `jekyll-final` 태그에 그대로 있습니다.
 
-   LICENSE는 제거된 Minimal Mistakes 테마의 것(Michael Rose, MIT)이라 같이 지웠습니다.
-   **지금 저장소에는 라이선스 파일이 없습니다.** 교수님 글에 적용할 라이선스를 넣으실지 판단해 주세요.
+   **저장소에 라이선스 파일이 없습니다.** 지운 LICENSE는 제거된 Minimal Mistakes 테마의
+   것(Michael Rose, MIT)이었습니다. 교수님 글에 적용할 라이선스를 넣으실지 판단해 주세요.
 
-2. 커밋은 하지 않았습니다. 요청하시면 커밋하겠습니다. 되돌리려면 `git checkout master` 또는 `jekyll-final` 태그를 쓰시면 됩니다.
+2. ~~PaperMod → Blowfish 테마 교체 및 재디자인~~ — 완료 (2026-08-24, 커밋 대기).
 
-3. 교수님이 직접 하셔야 하는 것: GitHub 저장소 Settings → Pages에서 source를 "GitHub Actions" 로 변경. 이걸 안 하면 워크플로가 돌아도 배포되지 않습니다. 워크플로는 master push에만 걸어두어서, 이 브랜치를 밀어도 프로덕션이 바뀌지 않습니다.
+   확인해 주셨으면 하는 것:
 
-Hugo는 ~/.local/bin/hugo에 설치했습니다. PATH에 없으면 export PATH="$HOME/.local/bin:$PATH"를 셸 설정에 추가하세요.
+   - **`content/about.md`** — 제가 쓴 초안입니다. 현재 소속을 "제주대학교"로 적었는데
+     근거가 이메일 도메인뿐이고, 블로그 글의 서명은 모두 인하대학교 시절(2017~2019)의
+     것입니다. 직함·학위·경력은 근거가 없어 비워 두었습니다. 파일 맨 위 주석에
+     추정한 부분을 표시해 두었습니다.
+   - **각 글의 `summary`** — 13편 전부에 제가 요약문 초안을 넣었습니다. 목록 카드에
+     그대로 노출되므로 표현을 확인해 주세요.
+   - **로고** — `static/images/dhkim_bw.jpeg`(1080×1305 세로)를 정사각으로 잘라
+     `assets/img/logo.png`(256px)로 만들고 원형으로 표시하고 있습니다.
+     다른 이미지를 쓰고 싶으시면 이 파일만 교체하면 됩니다.
 
-로컬에서 직접 보시려면 ~/.local/bin/hugo server -D 후 http://localhost:1313 입니다.
+   보류한 것 (지시하시면 진행):
+
+   - **태그 표기 통일.** 21개 중 18개가 1편짜리이고 소스 표기가 뒤섞여 있어
+     (`fvcom` vs `WRF` vs `DeepLearning`) 태그 페이지에 `Fvcom`, `Pytorch`, `Netcdf`
+     처럼 나옵니다. 콘텐츠 수정이라 임의로 하지 않았습니다.
+
+3. 교수님이 직접 하셔야 하는 것: GitHub 저장소 Settings → Pages 에서 source를
+   "GitHub Actions" 로 변경. 이걸 안 하면 워크플로가 돌아도 배포되지 않습니다.
+   워크플로는 master push 에만 걸려 있어서, 지금 `hugo` 브랜치를 밀어도
+   프로덕션은 바뀌지 않습니다.
+
+---
+
+로컬 미리보기: `~/.local/bin/hugo server -D` 후 http://localhost:1313
+(PATH에 없으면 `export PATH="$HOME/.local/bin:$PATH"`)
+
+주의: `hugo server`를 켜 둔 채 `hugo --minify`를 돌리면 서버가 `public/`에
+자기 출력(비압축, baseURL이 localhost)을 섞어 씁니다. 검증 빌드 전에는 서버를 끄세요.

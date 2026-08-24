@@ -1,5 +1,7 @@
 ---
 title: NetCDF v4 설치하기
+description: "Intel 컴파일러로 zlib, HDF5, NetCDF4를 사용자 홈 디렉토리에 차례로 빌드해 설치하는 과정."
+summary: "Intel 컴파일러로 zlib, HDF5, NetCDF4를 사용자 홈 디렉토리에 차례로 빌드해 설치하는 과정."
 author: 김동훈
 tags: [netCDF, HDF5]
 date: 2019-04-30

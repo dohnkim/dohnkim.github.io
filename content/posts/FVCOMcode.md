@@ -1,5 +1,7 @@
 ---
 title: FVCOM 소스코드 분석
+description: "FVCOM 2.x와 3.x, POM 98의 소스코드 구조를 서브루틴 호출 관계 도식으로 비교한 코드 스터디 자료입니다. (구본호·임채욱)"
+summary: "FVCOM 2.x와 3.x, POM 98의 소스코드 구조를 서브루틴 호출 관계 도식으로 비교한 코드 스터디 자료입니다. (구본호·임채욱)"
 tags: [fvcom]
 date: 2019-02-14
 slug: "FVCOMcode"

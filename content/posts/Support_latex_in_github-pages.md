@@ -1,5 +1,7 @@
 ---
 title: github pages에서 latex를 직접 표지하기
+description: "Jekyll 기반 GitHub Pages에서 MathJax를 붙여 LaTeX 수식을 렌더링하던 방법 메모."
+summary: "Jekyll 기반 GitHub Pages에서 MathJax를 붙여 LaTeX 수식을 렌더링하던 방법 메모."
 author: 김동훈
 date: 2019-01-22
 slug: "Support_latex_in_github-pages"

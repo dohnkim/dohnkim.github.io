@@ -1,8 +1,26 @@
 baseURL: "https://blog.dhkim.info/"
-locale: "ko-kr"
-defaultContentLanguage: "ko"
 title: "NWP & NNN"
-theme: "PaperMod"
+theme: "blowfish"
+
+# 테마가 config/_default/languages.en.toml 을 들고 있어서, 명시하지 않으면
+# 영어 사이트가 통째로 하나 더 생성된다.
+defaultContentLanguage: "ko"
+disableLanguages: ["en"]
+
+languages:
+  ko:
+    locale: "ko-kr"
+    label: "한국어"
+    weight: 1
+    title: "NWP & NNN"
+    params:
+      displayName: "KO"
+      isoCode: "ko"
+      rtl: false
+
+# 한국어 본문의 요약/글자수 계산이 어절 단위로 깨지지 않게 한다.
+hasCJKLanguage: true
+summaryLength: 30
 
 # Legacy Jekyll URLs were case-sensitive (/RNN_Nino34/, /AJP/).
 # Keep that behaviour so new URLs and aliases stay consistent.
@@ -10,6 +28,9 @@ disablePathToLower: true
 
 enableRobotsTXT: true
 enableEmoji: true
+buildDrafts: false
+buildFuture: false
+
 pagination:
   pagerSize: 10
 
@@ -19,12 +40,20 @@ permalinks:
 taxonomies:
   tag: tags
 
+# Fuse.js 검색 인덱스(index.json)는 이 outputs 설정에서 나온다.
+outputs:
+  home: ["HTML", "RSS", "JSON"]
+
 markup:
   goldmark:
     renderer:
       # Posts contain 100+ raw HTML tags (<br>, <center>, <img>, <iframe>).
       # Without this Goldmark strips them silently.
       unsafe: true
+    parser:
+      wrapStandAloneImageWithinParagraph: false
+      attribute:
+        block: true
     extensions:
       passthrough:
         enable: true
@@ -34,68 +63,122 @@ markup:
           inline: [['\(', '\)']]
           block:  [['\[', '\]'], ['$$', '$$']]
   highlight:
-    style: "github-dark"
+    # Blowfish styles chroma through CSS classes (assets/css/components/chroma.css),
+    # so code blocks follow the light/dark toggle instead of being hardcoded dark.
+    noClasses: false
     lineNos: false
-    noClasses: true
-    codeFences: true
-    guessSyntax: true
   tableOfContents:
-    startLevel: 1
+    startLevel: 2
     endLevel: 4
 
-outputs:
-  home: ["HTML", "RSS", "JSON"]
-
 params:
-  env: "production"
+  # -- 외형 --
+  colorScheme: "nwp"          # assets/css/schemes/nwp.css
+  defaultAppearance: "dark"
+  autoSwitchAppearance: true
+
+  logo: "img/logo.png"
   description: "Numerical Weather Prediction & Nature Neural Network"
-  author: "김동훈"
-  defaultTheme: "dark"
-  math: true
+  dateFormat: "2006년 1월 2일"
 
-  ShowReadingTime: false
-  ShowShareButtons: true
-  ShowPostNavLinks: true
-  ShowBreadCrumbs: true
-  ShowCodeCopyButtons: true
-  ShowToc: true
-  TocOpen: false
-  ShowWordCount: false
-  hidemeta: false
-  comments: false
+  # -- 기능 --
+  enableSearch: true
+  enableCodeCopy: true
+  enableStructuredBreadcrumbs: true
+  mainSections: ["posts"]
+  smartTOC: true
+  smartTOCHideUnfocusedChildren: false
 
-  # carries over the masthead logo from the old Minimal Mistakes setup
-  label:
-    text: "NWP & NNN"
-    icon: "/images/dhkim_bw.jpeg"
-    iconHeight: 32
+  # 이미지는 static/images/ 의 절대경로라 Hugo 리소스가 아니다.
+  # 테마의 render-image 훅이 가로채지 않도록 끈다.
+  disableImageOptimization: true
+  disableImageOptimizationMD: true
 
-  homeInfoParams:
-    Title: "NWP & NNN"
-    Content: "Numerical Weather Prediction & Nature Neural Network"
+  # 조회수/좋아요는 Firebase 외부 호출이라 쓰지 않는다. [firebase] 블록도 두지 않는다.
 
-  socialIcons:
-    - name: "github"
-      url: "https://github.com/dohnkim"
-    - name: "gitlab"
-      url: "https://gitlab.com/dohnkim"
-    - name: "link"
-      url: "http://www.dhkim.info"
+  author:
+    name: "김동훈"
+    image: "img/logo.png"
+    headline: "수치예보와 해양순환모델, 그리고 딥러닝"
+    links:
+      - github: "https://github.com/dohnkim"
+      - gitlab: "https://gitlab.com/dohnkim"
+      - link: "http://www.dhkim.info"
 
-  assets:
-    favicon: "/favicon.ico"
+  header:
+    layout: "fixed-fill-blur"
+    mobileMenuStyle: "dropdown"
+
+  footer:
+    showMenu: false
+    showCopyright: true
+    showThemeAttribution: true
+    showAppearanceSwitcher: true
+    showScrollToTop: true
+
+  homepage:
+    layout: "page"            # content/_index.md 본문 + 최근 글 목록
+    showRecent: true
+    showRecentItems: 10
+    showMoreLink: true
+    showMoreLinkDest: "posts"
+    cardView: false
+
+  article:
+    showHero: false
+    showDate: true
+    showDateUpdated: false
+    showAuthor: true
+    showBreadcrumbs: true
+    showDraftLabel: true
+    showEdit: false
+    showHeadingAnchors: true
+    showPagination: true
+    showReadingTime: true
+    showTableOfContents: true
+    showTaxonomies: true
+    showWordCount: false
+    showRelatedContent: false
+    showViews: false
+    showLikes: false
+    showZenMode: false
+    sharingLinks: ["linkedin", "email"]
+
+  list:
+    showHero: false
+    showBreadcrumbs: false
+    showSummary: true
+    showCards: true
+    showTableOfContents: false
+    groupByYear: true
+    cardView: false
+    showViews: false
+    showLikes: false
+
+  taxonomy:
+    showTermCount: true
+    showHero: false
+    showBreadcrumbs: false
+    showTableOfContents: false
+    cardView: false
+
+  term:
+    showHero: false
+    showBreadcrumbs: false
+    showTableOfContents: false
+    groupByYear: false
+    cardView: false
+    showViews: false
+    showLikes: false
 
 menu:
   main:
-    - identifier: "archives"
-      name: "Archive"
-      url: "/archives/"
+    - name: "글"
+      pageRef: "posts"
       weight: 10
-    - identifier: "tags"
-      name: "Tag"
-      url: "/tags/"
+    - name: "태그"
+      pageRef: "tags"
       weight: 20
-    - identifier: "search"
-      name: "Search"
-      url: "/search/"
+    - name: "소개"
+      pageRef: "about"
       weight: 30

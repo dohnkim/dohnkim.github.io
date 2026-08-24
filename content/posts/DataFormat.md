@@ -1,5 +1,7 @@
 ---
 title: 해양-대기 분야의 자료 형식들
+description: "해양·대기 분야에서 다루는 이진 자료와 NetCDF 형식을 Fortran·C·Python 코드 예제로 읽고 쓰는 법, 그리고 관련 응용 프로그램들을 훑어봅니다."
+summary: "해양·대기 분야에서 다루는 이진 자료와 NetCDF 형식을 Fortran·C·Python 코드 예제로 읽고 쓰는 법, 그리고 관련 응용 프로그램들을 훑어봅니다."
 author: 김동훈
 tags: [binary,netcdf]
 date: 2019-01-23

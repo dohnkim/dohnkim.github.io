@@ -1,5 +1,7 @@
 ---
 title: Jupyter 환경의 PyTorch 개발 환경 갖추기
+description: "Windows 10 기준으로 Anaconda를 설치하고 conda 가상환경에 PyTorch를 올린 뒤 Jupyter Notebook/Lab에서 쓰기까지, 설치 화면을 하나씩 따라가며 정리했습니다."
+summary: "Windows 10 기준으로 Anaconda를 설치하고 conda 가상환경에 PyTorch를 올린 뒤 Jupyter Notebook/Lab에서 쓰기까지, 설치 화면을 하나씩 따라가며 정리했습니다."
 author: 김동훈
 tags: [python,anaconda,jupyter,pytorch]
 date: 2019-12-06

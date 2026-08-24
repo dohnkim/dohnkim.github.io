@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 `dohnkim.github.io` — a Korean-language Hugo blog ("NWP & NNN", Numerical Weather Prediction & Nature Neural Network) published to GitHub Pages at https://blog.dhkim.info (`static/CNAME`). Content is long-form technical tutorials on ocean/atmosphere models (ROMS, FVCOM, WRF, pyroms) and ML (RNN, PyTorch).
 
-Migrated from Jekyll 3.8.6 + Minimal Mistakes in August 2026. The pre-migration tree is reachable at the `jekyll-final` tag.
+Migrated from Jekyll 3.8.6 + Minimal Mistakes in August 2026 (theme: PaperMod), then restyled onto Blowfish later the same month. The pre-migration tree is reachable at the `jekyll-final` tag.
 
 ## Commands
 
@@ -16,7 +16,11 @@ hugo --minify           # build to public/ (gitignored)
 hugo new content posts/my-post.md
 ```
 
-Hugo **extended** v0.165.0 or newer is required (PaperMod needs >= 0.146.0). There is no package manager and no dependency install step — Hugo is a single binary. That is the point of this setup: the previous Jekyll tree died of a 2019-era `Gemfile.lock` that no longer resolved.
+Hugo **extended** v0.165.0 or newer is required (Blowfish needs >= 0.162.0). There is no package manager and no dependency install step — Hugo is a single binary. That is the point of this setup: the previous Jekyll tree died of a 2019-era `Gemfile.lock` that no longer resolved.
+
+Blowfish is a Tailwind theme but ships **pre-compiled** CSS (`themes/blowfish/assets/css/compiled/main.css`). npm is needed only to rebuild Tailwind itself, which this repo never does. Do not introduce that step.
+
+`hugo server` renders from memory, but if it is running while you `hugo --minify`, it will interleave its own unminified, `localhost:1313`-based output into `public/`. Stop the server before any verification build, and sanity-check with `grep -rl 'localhost:1313' public` (must be 0).
 
 Clone with `--recurse-submodules`, or run `git submodule update --init` — the theme is a submodule.
 
@@ -24,7 +28,21 @@ Deployment: pushing to `master` runs `.github/workflows/hugo.yml`, which builds 
 
 ## Architecture
 
-**Theme is a submodule, not vendored.** PaperMod lives in `themes/PaperMod` as a git submodule, so it has an upgrade path (`git submodule update --remote`). Do not edit files inside `themes/` — override them by mirroring the path at project level (`layouts/…`, `assets/…`), which Hugo layers on top of the theme.
+**Theme is a submodule, not vendored.** Blowfish lives in `themes/blowfish` as a git submodule (branch `main`), so it has an upgrade path (`git submodule update --remote`). Do not edit files inside `themes/` — override by mirroring the path at project level, which Hugo layers on top. Note Blowfish uses the **legacy** layout convention (`layouts/partials/`, `layouts/_default/`), not the `layouts/_partials/` form.
+
+**The visual layer is three project files, none of which touch the theme.** Blowfish's `layouts/partials/head.html` concatenates, in order: `assets/css/schemes/<colorScheme>.css` → the theme's compiled CSS → `assets/css/custom.css`. So:
+
+- `assets/css/schemes/nwp.css` — the palette. Values are **comma-separated RGB triples**, not hex, because the theme feeds them into `rgb(var(--color-x) / <alpha>)`. neutral = deepened slate, primary = cyan, secondary = teal.
+- `assets/css/custom.css` — loaded last, wins everything. Holds the Pretendard `@font-face` block, Korean typography, the legacy-markup fixes, and the header override.
+- `assets/img/logo.png` — 256px square crop of `static/images/dhkim_bw.jpeg` (which is a 1080×1305 portrait; used raw it renders as a sliver).
+
+**Blowfish ships its own `config/_default/`, which Hugo merges into the site config.** That is why `hugo.yaml` must declare `languages.ko` explicitly and set `disableLanguages: ["en"]` — without it the theme's `languages.en.toml` builds a second, English site. The theme's config also injects `category`/`author`/`series` taxonomies, which the project-level `taxonomies` key overrides.
+
+**Korean typography is not the theme's default.** Blowfish's Tailwind stack is Latin-only, so Hangul fell through to a per-OS fallback and looked different on every OS. `custom.css` overrides `--font-sans`/`--font-mono` and sets `word-break: keep-all` (Hangul must wrap on word boundaries) with `line-height: 1.85`.
+
+**Pretendard is self-hosted, in 92 pieces.** `static/fonts/pretendard/woff2-dynamic-subset/` holds the v1.3.9 dynamic subset; the matching `@font-face` rules live at the top of `custom.css` with URLs rewritten to `/fonts/pretendard/…`. The set is 3.1 MB on disk but `unicode-range` means a page pulls only ~50 KB. There is deliberately **no font CDN** — same reasoning as the dead `cdn.mathjax.org` this repo already got burned by.
+
+**Two Tailwind-preflight regressions are patched in `custom.css`; do not delete them.** Preflight sets `img { display: block }`, which makes the 22 legacy `<center>` blocks left-align their images instead of centering. And the theme's `fixed-fill-blur` header is tinted `bg-primary-200/80` — with cyan as primary that is a bright wash in light mode, and it is transparent enough that body text stays legible through it while scrolling. Both are overridden.
 
 **`markup.goldmark.renderer.unsafe: true` in `hugo.yaml` is load-bearing.** The posts contain 130+ hand-written HTML tags mixed into Markdown — 22 `<center>`, 106 `<br>`, 23 `<img>`, 2 YouTube `<iframe>`, one `<table>`. With `unsafe` off, Goldmark strips all of it and the build still succeeds, so the failure is silent. Any change to markup config must be checked by counting rendered tags in `public/`, not by watching for build errors.
 
@@ -36,7 +54,13 @@ Deployment: pushing to `master` runs `.github/workflows/hugo.yml`, which builds 
 
 **Drafts are front matter, not a directory.** Jekyll kept byte-identical copies of every post in both `_drafts/` and `_posts/`; that duplication is gone. Unpublished work lives in `content/posts/` with `draft: true` (currently `JuNo`, `NetCDF4`, `Support_latex_in_github-pages`).
 
-**Search is the theme's built-in Fuse.js index**, fed by `outputs.home: [HTML, RSS, JSON]` plus `content/search.md`. Deliberately not Pagefind: Pagefind indexes CJK better, but it would reintroduce an npm step into CI, and re-adding a package manager is exactly the failure mode this migration removed. Revisit if the corpus grows well past the current ~127 KB index.
+**Search is the theme's built-in Fuse.js index**, fed by `outputs.home: [HTML, RSS, JSON]` and `params.enableSearch`. There is no `/search/` page — Blowfish puts search behind the header icon and `Ctrl/⌘-K`. Deliberately not Pagefind: Pagefind indexes CJK better, but it would reintroduce an npm step into CI, and re-adding a package manager is exactly the failure mode this migration removed.
+
+**There is no archive page; `/posts/` is the archive.** `content/posts/_index.md` sets `list.groupByYear`, and carries `aliases: ["/archives/", "/year-archive/"]` so both the Hugo-era and Jekyll-era archive URLs still resolve.
+
+**Every post carries a hand-written `summary`.** The list cards have no cover images (most assets are small 2019 screenshots and three published posts have none at all), so the summary is the card. Hugo's auto-summary is not acceptable here: it truncates mid-sentence and strips markup into run-on Korean. `description` is set to the same text for metadata.
+
+**Syntax highlighting is class-based (`markup.highlight.noClasses: false`).** Blowfish ships `assets/css/components/chroma.css`, so code blocks follow the light/dark toggle. The old PaperMod setup inlined `github-dark`, which meant code stayed black in light mode.
 
 ## Verifying content changes
 
@@ -45,7 +69,9 @@ Build failures are not the risk here; silent content loss is. After touching mar
 - Compare raw-tag counts between `content/posts/*.md` and `public/**/*.html` (`<center>`, `<iframe>`, `<br>`, `<table>`).
 - Resolve every `src="/images/…"` in `public/` against the filesystem — should be 75 refs, 0 missing.
 - `grep -c '<math'` should be 9 in `public/2019/01/MMdata/index.html` and **0** in every other post.
-- Confirm all ten legacy aliases (`public/<Slug>/index.html`) still emit a redirect.
+- Confirm all ten legacy post aliases (`public/<Slug>/index.html`) plus `/archives/` and `/year-archive/` still emit a redirect.
+- `grep -o 'class=chroma' | wc -l` should equal the `<pre` count (52 / 52) — a mismatch means a lexer or the chroma CSS went missing.
+- `--minify` strips attribute quotes, so verification patterns must tolerate both: `src="?/images/[^" >]*`, not `src="/images/…"`.
 
 Note `zsh` is the shell here and does not word-split unquoted variables, so `for x in $LIST` iterates once over the whole string. Use explicit literals or arrays in verification loops.
 
@@ -53,4 +79,5 @@ Note `zsh` is the shell here and does not word-split unquoted variables, so `for
 
 - Three image files in `static/images/` are no longer referenced by any post: `MMdata/N-S_E.png`, `MMdata/OGCM.JPG` (a duplicate of the referenced `OGCM.png`), and `RNN_Wind/image-20190402160904227.png`. Left in place deliberately; delete only if the author confirms.
 - The repo has **no LICENSE file**. The old root `LICENSE` (MIT, Michael Rose) covered the removed Minimal Mistakes theme, not the author's posts, and was deleted with the rest of the Jekyll tree. Add one if the posts should carry an explicit license.
-- PaperMod emits two `.Language.LanguageCode`/`.LanguageDirection` deprecation warnings on build. Upstream's, harmless, fixed by a future theme bump.
+- Tag casing is inconsistent in source (`fvcom` vs `WRF` vs `DeepLearning`) and Hugo title-cases terms, so the tag page shows `Fvcom`, `Pytorch`, `Netcdf`. 18 of 21 tags have a single post. Normalising them was deliberately left to the author.
+- `content/about.md` is a drafted stub. The present affiliation in it is **inferred from the author's email domain**; the post bylines are all from an earlier institution. An HTML comment at the top of the file marks what is assumed.

@@ -1,5 +1,7 @@
 ---
 title: 인공지능 딥러닝을 이용한 엘니뇨 예측 시스템 "N3nino" 의 사용법
+description: "2017년 학회에 발표한 GRU 기반 엘니뇨 예측 모델 N3nino를 직접 돌려 보는 방법. 명령행 인자와 run.sh 사용법을 설명합니다."
+summary: "2017년 학회에 발표한 GRU 기반 엘니뇨 예측 모델 N3nino를 직접 돌려 보는 방법. 명령행 인자와 run.sh 사용법을 설명합니다."
 author: 김동훈
 tags: [Tensorflow, Elnino]
 date: 2019-06-12

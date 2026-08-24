@@ -1,5 +1,7 @@
 ---
 title: pyroms 설치하기 (ROMS 해양순환모델의 자료 준비 도구)
+description: "ROMS의 격자와 초기치·경계치를 만드는 pyroms는 설치가 까다롭기로 유명합니다. Miniconda를 이용해 가장 덜 막히는 설치 경로를 정리했습니다."
+summary: "ROMS의 격자와 초기치·경계치를 만드는 pyroms는 설치가 까다롭기로 유명합니다. Miniconda를 이용해 가장 덜 막히는 설치 경로를 정리했습니다."
 author: 김동훈, 문일주
 tags: [ROMS, pyroms]
 date: 2019-07-24
