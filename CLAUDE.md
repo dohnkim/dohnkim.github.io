@@ -62,6 +62,25 @@ Deployment: pushing to `master` runs `.github/workflows/hugo.yml`, which builds 
 
 **Tags are Korean topics plus original-spelling proper nouns.** Four topic tags do the grouping — `수치모델` (5), `딥러닝` (3), `자료형식` (2), `개발환경` — and technology tags keep their own casing (`PyTorch`, `pyroms`, `NetCDF`, `TensorFlow`, `FVCOM`). This needs `capitalizeListTitles: false`; with Hugo's default those render as `Pytorch`, `Pyroms`, `Netcdf`. Note `disablePathToLower: true` also applies to terms, so tag URLs keep their case (`/tags/PyTorch/`) and two spellings of one word do **not** merge — that is how the old tree ended up with both `/tags/netcdf/` and `/tags/netCDF/`.
 
+**Tistory import lives in `content/posts/tistory/` and is all drafts.** 180 posts (of 279 in the
+official backup) were converted from the author's Tistory blog on the `tistory` branch. They are a
+subdirectory of `posts/` with no `_index.md`, so the section is still `posts` and URLs/`mainSections`
+are unaffected. Their images are namespaced at `static/images/tistory/<tistory-id>/` — **the
+`/images/<Slug>/` convention above applies only to the 13 original posts**; imported slugs are Korean
+and may be renamed when the author publishes them, which would orphan slug-named image dirs.
+Every imported post carries `aliases: ["/<id>/", "/entry/<slug>/"]`, dormant while `www.dhkim.info`
+still points at Tistory and live the moment that domain moves here. The importer is
+`tools/tistory/` (parse → triage → convert → assemble) and is re-runnable; `tools/tistory/tagmap.json`
+is the hand-written category→tag map — never merge Tistory's raw tags, they would take `/tags/` from
+22 terms to ~160 and `disablePathToLower` keeps `AGCM`/`AGCMs` apart.
+
+**The corpus contains zero `<pre>`, which makes one check free.** Any indented code block in
+`content/posts/tistory/` is an accident of `&nbsp;` runs, so
+`grep -rnE '^( {4,}|\t)\S' content/posts/tistory/*.md` must return nothing. Related: 15 imported
+install guides carry `needs_review: "codeblocks"` because their shell commands are plain text —
+auto-fencing them was rejected, since a wrong fence renders as a perfectly normal code block and
+nobody notices.
+
 **Syntax highlighting is class-based (`markup.highlight.noClasses: false`).** Blowfish ships `assets/css/components/chroma.css`, so code blocks follow the light/dark toggle. The old PaperMod setup inlined `github-dark`, which meant code stayed black in light mode.
 
 ## Verifying content changes
@@ -73,7 +92,16 @@ Build failures are not the risk here; silent content loss is. After touching mar
 - `grep -c '<math'` should be 9 in `public/2019/01/MMdata/index.html` and **0** in every other post.
 - Confirm all ten legacy post aliases (`public/<Slug>/index.html`) plus `/archives/` and `/year-archive/` still emit a redirect.
 - `grep -o 'class=chroma' | wc -l` should equal the `<pre` count (52 / 52) — a mismatch means a lexer or the chroma CSS went missing.
-- `grep -rl livereload public` must be 0, and none of the three drafts (`JuNo`, `NetCDF4`, `Support_latex_in_github-pages`) may have a page in `public/` — both mean a `hugo server -D` was running during the build.
+- **Build drafts into a scratch dir, never `public/`**: `hugo -D --printPathWarnings -d work/verify/`.
+  Grep that log for `duplicate target path` (two posts with the same title produce the same
+  `/entry/` alias and Hugo silently keeps one) and for `math render failed`.
+- After a draft build, `content/posts/tistory/` should be 180 files, all `draft: true`, and
+  `hugo --minify` into `public/` must still report 63 pages / 75 image refs — the import changes
+  nothing on the published site.
+- Compare each converted post's plain-text length against its backup HTML's; below ~0.97 means the
+  parser ate something. This is the only check that catches silent body loss in the 190 posts of
+  broken 2004-era markup.
+- `grep -rl livereload public` must be 0, and none of the three original drafts (`JuNo`, `NetCDF4`, `Support_latex_in_github-pages`) may have a page in `public/` — both mean a `hugo server -D` was running during the build.
 - `--minify` strips attribute quotes, so verification patterns must tolerate both: `src="?/images/[^" >]*`, not `src="/images/…"`.
 
 Note `zsh` is the shell here and does not word-split unquoted variables, so `for x in $LIST` iterates once over the whole string. Use explicit literals or arrays in verification loops.
@@ -82,4 +110,4 @@ Note `zsh` is the shell here and does not word-split unquoted variables, so `for
 
 - Three image files in `static/images/` are no longer referenced by any post: `MMdata/N-S_E.png`, `MMdata/OGCM.JPG` (a duplicate of the referenced `OGCM.png`), and `RNN_Wind/image-20190402160904227.png`. Left in place deliberately; delete only if the author confirms.
 - The repo has **no LICENSE file**. The old root `LICENSE` (MIT, Michael Rose) covered the removed Minimal Mistakes theme, not the author's posts, and was deleted with the rest of the Jekyll tree. Add one if the posts should carry an explicit license.
-- `content/about.md` is a drafted stub. The present affiliation in it is **inferred from the author's email domain**; the post bylines are all from an earlier institution. An HTML comment at the top of the file marks what is assumed.
+- `content/about.md` is built from the Tistory profile notice (`/notice/70`), which was written in 2007. The **current affiliation is deliberately left blank** with a TODO — the career list ends at 연세대 연구교수, the 2017–2019 post bylines say 인하대학교, and the author's mail domain is now jejunu.ac.kr. Do not guess it.
