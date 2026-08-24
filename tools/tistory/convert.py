@@ -152,7 +152,9 @@ class Conv(MarkdownConverter):
     def convert_img(self, el, text, parent_tags=None):
         src = (el.get("src") or "").strip().rstrip(">")
         alt = (el.get("alt") or "").strip()
-        if src.startswith("./img/") or src.startswith("img/"):
+        # 백업은 본문 이미지를 img/ 에, 첨부파일을 file/ 에 나눠 넣는다.
+        # file/ 쪽도 실제로는 전부 그림이라 같은 곳에 둔다. (218, 236, 237, 272)
+        if src.startswith(("./img/", "img/", "./file/", "file/")):
             name = src.split("/")[-1]
             return f"![{alt}](/images/tistory/{self.pid}/{name})"
         if any(h in src for h in DEAD_HOSTS) or src.startswith(("http://dhkim.info", "http://www.dhkim.info")):
@@ -237,10 +239,13 @@ def convert_one(pid: int, body_html: str, imgdir: pathlib.Path | None,
     soup = BeautifulSoup(body_html, "lxml")
     normalize(soup, pid, warn)
 
-    if imgdir and imgdir.is_dir():
+    for sub in ("img", "file"):
+        d = (imgdir.parent / sub) if imgdir else None
+        if not (d and d.is_dir()):
+            continue
         dest = outimg / str(pid)
         dest.mkdir(parents=True, exist_ok=True)
-        for f in sorted(imgdir.iterdir()):
+        for f in sorted(d.iterdir()):
             if f.is_file():
                 shutil.copy2(f, dest / f.name)
 

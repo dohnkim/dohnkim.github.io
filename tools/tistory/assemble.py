@@ -5,8 +5,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from convert import convert_one
 
 CONTENT_MARK = '<div class="contents_style">'
-# 코드 블록으로 감싸야 하는 셸 명령이 평문으로 들어 있는 글 — 자동화하지 않고 표시만 한다.
-NEEDS_CODE_REVIEW = {37, 238, 239, 254, 256, 258, 259, 260, 264, 268, 269, 272, 276, 277, 278}
+# 셸 명령이 평문으로 들어 있던 글들. 코드 블록은 tools/tistory/fence.py 로 손수 감쌌으므로
+# (줄 범위를 사람이 정한다) assemble 을 다시 돌리면 그 작업이 지워진다. 재실행 시 주의.
+FENCED_BY_HAND = {37, 238, 239, 254, 256, 258, 259, 260, 264, 268, 269, 272, 276, 277, 278}
 
 
 def yaml_str(v: str) -> str:
@@ -74,8 +75,6 @@ def main() -> int:
               f"aliases: [{', '.join(aliases)}]",
               "draft: true",
               f"tistory_id: {pid}"]
-        if pid in NEEDS_CODE_REVIEW:
-            fm.append('needs_review: "codeblocks"   # 셸 명령이 평문이라 코드 블록으로 감싸야 함')
         fm.append("---")
 
         (cdir / f"{pid}-{slug}.md").write_text("\n".join(fm) + "\n\n" + md, encoding="utf-8")

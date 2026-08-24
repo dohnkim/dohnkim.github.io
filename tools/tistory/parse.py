@@ -76,7 +76,8 @@ def main() -> int:
         title = html.unescape(m.group(1)).strip() if m else f.stem
 
         body_text = text_of(body)
-        imgs = sorted(p.name for p in (d / "img").iterdir()) if (d / "img").is_dir() else []
+        imgs = sorted(x.name for sub in ("img", "file") if (d / sub).is_dir()
+                      for x in (d / sub).iterdir())
         youtube = sorted(set(re.findall(r"youtube\.com/embed/([\w-]+)", body)))
         remote_img = sorted(set(re.findall(r'src="(https?://[^"]+)"', body)))
         remote_img = [u for u in remote_img if "youtube" not in u]

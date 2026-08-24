@@ -7,7 +7,6 @@ slug: "MOM4-설치기-version-mom4p1pubrel18dec2009"
 aliases: ["/260/", "/entry/MOM4-설치기-version-mom4p1pubrel18dec2009/"]
 draft: true
 tistory_id: 260
-needs_review: "codeblocks"   # 셸 명령이 평문이라 코드 블록으로 감싸야 함
 ---
 
 \### 여기에서는 '07년 12월 이후에 2년만에 다시 공식적으로 제공('09.12.18)한  
@@ -18,11 +17,13 @@ needs_review: "codeblocks"   # 셸 명령이 평문이라 코드 블록으로 �
   
 [설명 필요 없이 그냥 설치하고자 하면 다음과 같이 따라하면 됩니다.]  
 
-1. cd ~/models/MOM; tar xvzf mom4p1_pubrel_18dec2009.tar.gz
-2. cd mom4p1_pubrel_18dec2009; mkdir data; tar xvzf om3_core3.input.tar.gz -C data/
-3. \#exp/mom4p1_coupled_compile.csh, bin/mkmf.template.???, bin/environs.??? 를 알맞게 수정
-4. cd exp; ./mom4p1_coupled_compile.csh >& compile.msg # 컴파일 하여 에러가 없는지 확인
-5. \#./mom4p1_coupled_run.csh 를 알맞게 수정한 후 실행
+```bash
+cd ~/models/MOM; tar xvzf mom4p1_pubrel_18dec2009.tar.gz
+cd mom4p1_pubrel_18dec2009; mkdir data; tar xvzf om3_core3.input.tar.gz -C data/
+#exp/mom4p1_coupled_compile.csh, bin/mkmf.template.???, bin/environs.??? 를 알맞게 수정
+cd exp; ./mom4p1_coupled_compile.csh >& compile.msg # 컴파일 하여 에러가 없는지 확인
+#./mom4p1_coupled_run.csh 를 알맞게 수정한 후 실행
+```
 
 ------------------------------------------------------------------  
   
@@ -31,8 +32,10 @@ needs_review: "codeblocks"   # 셸 명령이 평문이라 코드 블록으로 �
  등록을 완료했으면 [여기](https://fms.gfdl.noaa.gov/extra/request-project-access.cgi)를 방문하여 MOM4P1 프로젝트에 접근을 요청합니다.  
  프로젝트 접근 허가를 받았으면, [여기](https://fms.gfdl.noaa.gov/extra/request-project-access.cgi)를 방문하여 내려받으면 됩니다.  
  내려받은 소스코드를 다음과 같이 풀어줍니다.  
- %cd ~/models/MOM; tar xvzf mom4p1_pubrel_18dec2009.tar.gz  
- %setenv MOMHOME ~/models/MOM/mom4p1_pubrel_18dec2009  
+ ```bash
+ %cd ~/models/MOM; tar xvzf mom4p1_pubrel_18dec2009.tar.gz
+ %setenv MOMHOME ~/models/MOM/mom4p1_pubrel_18dec2009
+ ```
   
  MOM4는 기본적으로 여러개의 실험 예를 제공하는데,  
  아래의 실험 예 중에 적당한 것을 골라 [여기](ftp://ftp.gfdl.noaa.gov/perm/MOM4/mom4p1_pubrel_dec2009/exp/)에서 내려받으면 됩니다.  
@@ -70,46 +73,56 @@ needs_review: "codeblocks"   # 셸 명령이 평문이라 코드 블록으로 �
  MOM4의 실험 예들은 크게 2가지로 나뉘는데, 그것은 해양 독립 모형과 결합(해빙,대기 등) 모형입니다.  
  box 또는 bowl 같은 해양 독립 모형들은 mom4p1_solo 타입이며 om3_core나 atlantic 등은   
  mom4p1_coupled 타입이므로 여기에서는 mom4p1_coupled_compile.csh를 편집합니다.  
- % cd $MOMHOME/exp  
- % vi mom4p1_coupled_compile.csh  
- set platform = pgi --> $MOMHOME/bin 에 보면 여러가지 platform이 있으니 참조하면 됨  
- cc -O -o $mppnccombine -I$NETCDFHOME/include -L$NETCDFHOME/lib   
- $code_dir/postprocessing/mppnccombine/mppnccombine.c -lnetcdf  
- --> $NETCDFHOME은 미리 정해져 있거나 시스템에 맞게 설정해 줍니다.  
- --> $MOMHOME/bin/**mppnccombine.pgi** 가 존재하면  
- 새로 생성하지 않으므로 확인하여 직접 삭제해 줍니다.  
- % vi ../bin/mkmf.template.pgi  
- NETCDF_ROOT = $(NETCDFHOME) --> 시스템에 맞게 설정해 줍니다.  
- MPI_ROOT = $(MPICH) --> 시스템에 맞게 설정해 줍니다.  
- INCLUDE = -I$(NETCDFHOME)/include -I$(MPI_ROOT)/include  
- FFLAGS_OPT = -O2 -Mcray=pointer --> -O2 와 -fast 를 같이 쓰면 에러나네요.-_-  
- FFLAGS = $(INCLUDE) -i4 -r8 -Ktrap=fp -Mallocatable=O3 -D_F200 $(FFLAGS_OPT) $(FFLAGS_DEBUG)  
- FC = mpif90 --> 시스템에 맞는 컴파일러를 지정  
- LDFLAGS = $(VERBOSE) -L$(NETCDF_ROOT)/lib -lnetcdf -L$(MPI_ROOT)/lib -lmpich  
- % vi ../bin/environs.pgi   
- --> 시스템에서 module을 사용하지 않는 경우에는 module 관련된 것을 모두 지웁니다.  
+ ```bash
+ % cd $MOMHOME/exp
+ % vi mom4p1_coupled_compile.csh
+ set platform = pgi --> $MOMHOME/bin 에 보면 여러가지 platform이 있으니 참조하면 됨
+ cc -O -o $mppnccombine -I$NETCDFHOME/include -L$NETCDFHOME/lib
+ $code_dir/postprocessing/mppnccombine/mppnccombine.c -lnetcdf
+ --> $NETCDFHOME은 미리 정해져 있거나 시스템에 맞게 설정해 줍니다.
+ --> $MOMHOME/bin/mppnccombine.pgi 가 존재하면
+ 새로 생성하지 않으므로 확인하여 직접 삭제해 줍니다.
+ % vi ../bin/mkmf.template.pgi
+ NETCDF_ROOT = $(NETCDFHOME) --> 시스템에 맞게 설정해 줍니다.
+ MPI_ROOT = $(MPICH) --> 시스템에 맞게 설정해 줍니다.
+ INCLUDE = -I$(NETCDFHOME)/include -I$(MPI_ROOT)/include
+ FFLAGS_OPT = -O2 -Mcray=pointer --> -O2 와 -fast 를 같이 쓰면 에러나네요.-_-
+ FFLAGS = $(INCLUDE) -i4 -r8 -Ktrap=fp -Mallocatable=O3 -D_F200 $(FFLAGS_OPT) $(FFLAGS_DEBUG)
+ FC = mpif90 --> 시스템에 맞는 컴파일러를 지정
+ LDFLAGS = $(VERBOSE) -L$(NETCDF_ROOT)/lib -lnetcdf -L$(MPI_ROOT)/lib -lmpich
+ % vi ../bin/environs.pgi
+ --> 시스템에서 module을 사용하지 않는 경우에는 module 관련된 것을 모두 지웁니다.
+ ```
   
  모두 수정을 하였다면, 다음의 명령으로 컴파일 수행을 합니다.  
- % ./mom4p1_coupled_compile.csh >& compile.msg  
+ ```bash
+ % ./mom4p1_coupled_compile.csh >& compile.msg
+ ```
  에러 없이 ../exec_pgi/mom4p1_coupled/fms_mom4p1_coupled.x 가 만들어 졌다면 성공한 것임.  
  컴파일을 처음부터 새로 하고 싶다면, exec_pgi/mom4p1_coupled 디렉토리와 bin/mppnccombine.pgi 를  
  삭제한 후 다시 컴파일 하면 됩니다.  
    
 3. 실행 해보기  
  실행하기 전에 실행 스크립트를 다음과 같이 수정합니다.  
- % vi mom4p1_coupled_run.csh  
- set platform = pgi --> $MOMHOME/bin 에 보면 여러가지 platfom이 있음  
- set name = om3_core3 --> om3_core1, atlantic1, MOM4p1_SIS_TOPAZ 등이 있음.  
- set inputDataDir = $root/data/om3_core3/INPUT --> 내려받은 입력자료를 풀어 준 곳  
- set archive = $expdir/OUTPUT -->대용량 결과화일을 옮겨줄 디렉토리. 미리 만들어져 있어야 함!  
+ ```bash
+ % vi mom4p1_coupled_run.csh
+ set platform = pgi --> $MOMHOME/bin 에 보면 여러가지 platfom이 있음
+ set name = om3_core3 --> om3_core1, atlantic1, MOM4p1_SIS_TOPAZ 등이 있음.
+ set inputDataDir = $root/data/om3_core3/INPUT --> 내려받은 입력자료를 풀어 준 곳
+ set archive = $expdir/OUTPUT -->대용량 결과화일을 옮겨줄 디렉토리. 미리 만들어져 있어야 함!
+ ```
  \#Archive the results 로부터 마지막 exit 0 바로 위까지는 결과화일의 압축과 저장에 대한 것이므로  
  시스템에 맞게 수정하거나 필요 없을 경우 모두 삭제합니다.  
  앞서 내려받은 "om3_core3"의 실험 자료 중 input 자료를 $inputDataDir에 가서 풀어 줍니다.  
- % tar xvzf ...(path).../om3_core3.input.tar.gz -C $inputDataDir/  
+ ```bash
+ % tar xvzf ...(path).../om3_core3.input.tar.gz -C $inputDataDir/
+ ```
  이제 실행을 하면 되는데, MPI실행방법에 대해 잘 모를 경우는   
  "[클러스터 시스템에서의 MPI 설정 방법](/2009/09/클러스터-시스템에서의-MPI-설정-방법/)"을 참조하세요.  
- % mpdboot -n 4 -f ~/mpd.hosts  
- % ./mom4p1_coupled_run.csh >& coupled_run.msg  
+ ```bash
+ % mpdboot -n 4 -f ~/mpd.hosts
+ % ./mom4p1_coupled_run.csh >& coupled_run.msg
+ ```
  모의 기간과 결과 생성 화일의 조절은 각각 $inputDataDir/input.nml 과 $inputDataDir/diag_table 의   
  내용을 조절하면 됩니다. 또한, 기존에 생성된 결과화일을 모두 지우고 새롭게 실행하려면 work/om3_core3   
  디렉토리를 지우고 실행하면 됩니다.  

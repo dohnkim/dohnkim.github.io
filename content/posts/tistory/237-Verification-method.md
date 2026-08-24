@@ -18,6 +18,4 @@ tistory_id: 237
 - **CORR** (Correlation Coefficient) : How well did the forecast values correspond to the observed values ?  
   CORR (`-1~1`) = `( sum (F - bar F )( O - bar O )) / ( sqrt( sum (F - bar F )^2 ) sqrt( sum (O - bar O )^2 ) )`
 
-[fk020000000001.JPG
-
-다운로드](./file/fk020000000001.JPG)
+![](/images/tistory/237/fk020000000001.JPG)
