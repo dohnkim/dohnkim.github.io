@@ -98,7 +98,7 @@ needs_review: "codeblocks"   # 셸 명령이 평문이라 코드 블록으로 �
  앞서 내려받은 "om3_core"의 실험 자료 중 input 자료를 $inputDataDir에 가서 풀어 줍니다.  
  % tar xvzf ...(path).../om3_core3.input.tar.gz  
  이제 실행을 하면 되는데, MPI실행방법에 대해 잘 모를 경우는   
- "[클러스터 시스템에서의 MPI 설정 방법](http://www.dhkim.info/256)"을 참조하세요.  
+ "[클러스터 시스템에서의 MPI 설정 방법](/2009/09/클러스터-시스템에서의-MPI-설정-방법/)"을 참조하세요.  
  % mpdboot -n 4 -f ~/mpd.hosts  
  % ./mom4p1_coupled_run.csh >& coupled_run.msg  
    

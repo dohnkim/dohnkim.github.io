@@ -12,7 +12,7 @@ needs_review: "codeblocks"   # 셸 명령이 평문이라 코드 블록으로 �
 
 ***참고1 : [WRF v4로 태풍 솔릭(Soulik) 모의해 보기](http://blog.dhkim.info/WRF_Tutor/)***
 
-***참고2 : WRF v3.1 설치기는*** [***http://dhkim.tistory.com/254***](http://dhkim.tistory.com/254) ***를 보세요.***
+***참고2 : WRF v3.1 설치기는*** [***/2009/09/WRF-ARW-v31-설치기/***](/2009/09/WRF-ARW-v31-설치기/) ***를 보세요.***
 
 [설명 필요 없이 그냥 설치하고자 하면 다음과 같이 따라하면 된다.]
 

@@ -12,7 +12,7 @@ needs_review: "codeblocks"   # 셸 명령이 평문이라 코드 블록으로 �
 
 \### 여기에서는 '07년 12월 이후에 2년만에 다시 공식적으로 제공('09.12.18)한  
  "**mom4p1_pubrel_18dec2009**"와 "**om3_core**"의 실험예를 이용하여 설명을 합니다.   
- 공식 발표전에 작성한 "[mom4p1_alpha_sep2009의 설치기](http://www.dhkim.info/259)"와 기본적으로 내용은 거의 비슷하지만,  
+ 공식 발표전에 작성한 "[mom4p1_alpha_sep2009의 설치기](/2009/11/MOM4-설치기-version-mom4p1alphasep2009/)"와 기본적으로 내용은 거의 비슷하지만,  
  알파버전을 사용하지 않고 공식버전을 바로 사용하시는 분들을 위하여 중복된 부분도 설명합니다.  
  또한, 새롭게 추가되거나 수정된 부분은 녹색으로 표시하여 구분하도록 하겠습니다. ###  
   
@@ -107,7 +107,7 @@ needs_review: "codeblocks"   # 셸 명령이 평문이라 코드 블록으로 �
  앞서 내려받은 "om3_core3"의 실험 자료 중 input 자료를 $inputDataDir에 가서 풀어 줍니다.  
  % tar xvzf ...(path).../om3_core3.input.tar.gz -C $inputDataDir/  
  이제 실행을 하면 되는데, MPI실행방법에 대해 잘 모를 경우는   
- "[클러스터 시스템에서의 MPI 설정 방법](http://www.dhkim.info/256)"을 참조하세요.  
+ "[클러스터 시스템에서의 MPI 설정 방법](/2009/09/클러스터-시스템에서의-MPI-설정-방법/)"을 참조하세요.  
  % mpdboot -n 4 -f ~/mpd.hosts  
  % ./mom4p1_coupled_run.csh >& coupled_run.msg  
  모의 기간과 결과 생성 화일의 조절은 각각 $inputDataDir/input.nml 과 $inputDataDir/diag_table 의   
