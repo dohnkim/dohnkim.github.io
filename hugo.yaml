@@ -26,6 +26,10 @@ summaryLength: 30
 # Keep that behaviour so new URLs and aliases stay consistent.
 disablePathToLower: true
 
+# 태그 제목을 Hugo가 임의로 대문자화하지 않게 한다.
+# 끄지 않으면 PyTorch/pyroms/NetCDF 가 Pytorch/Pyroms/Netcdf 로 표시된다.
+capitalizeListTitles: false
+
 enableRobotsTXT: true
 enableEmoji: true
 buildDrafts: false

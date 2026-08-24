@@ -20,7 +20,7 @@ Hugo **extended** v0.165.0 or newer is required (Blowfish needs >= 0.162.0). The
 
 Blowfish is a Tailwind theme but ships **pre-compiled** CSS (`themes/blowfish/assets/css/compiled/main.css`). npm is needed only to rebuild Tailwind itself, which this repo never does. Do not introduce that step.
 
-`hugo server` renders from memory, but if it is running while you `hugo --minify`, it will interleave its own unminified, `localhost:1313`-based output into `public/`. Stop the server before any verification build, and sanity-check with `grep -rl 'localhost:1313' public` (must be 0).
+`hugo server` renders from memory, but if it is running while you `hugo --minify`, it will interleave its own output into `public/` — unminified, `localhost`-based, and **with drafts** if it was started `-D`. Stop the server before any verification build. Kill it **by PID** (`pgrep -a hugo` then `kill <pid>`): `pkill -f 'hugo server'` matches the shell running the pkill itself, kills that instead, and leaves the server alive while looking like it worked. Then confirm with `grep -rl livereload public` (must be 0) — a more reliable tell than the baseURL, since the injected `livereload.js` tag only ever comes from the server.
 
 Clone with `--recurse-submodules`, or run `git submodule update --init` — the theme is a submodule.
 
@@ -60,6 +60,8 @@ Deployment: pushing to `master` runs `.github/workflows/hugo.yml`, which builds 
 
 **Every post carries a hand-written `summary`.** The list cards have no cover images (most assets are small 2019 screenshots and three published posts have none at all), so the summary is the card. Hugo's auto-summary is not acceptable here: it truncates mid-sentence and strips markup into run-on Korean. `description` is set to the same text for metadata.
 
+**Tags are Korean topics plus original-spelling proper nouns.** Four topic tags do the grouping — `수치모델` (5), `딥러닝` (3), `자료형식` (2), `개발환경` — and technology tags keep their own casing (`PyTorch`, `pyroms`, `NetCDF`, `TensorFlow`, `FVCOM`). This needs `capitalizeListTitles: false`; with Hugo's default those render as `Pytorch`, `Pyroms`, `Netcdf`. Note `disablePathToLower: true` also applies to terms, so tag URLs keep their case (`/tags/PyTorch/`) and two spellings of one word do **not** merge — that is how the old tree ended up with both `/tags/netcdf/` and `/tags/netCDF/`.
+
 **Syntax highlighting is class-based (`markup.highlight.noClasses: false`).** Blowfish ships `assets/css/components/chroma.css`, so code blocks follow the light/dark toggle. The old PaperMod setup inlined `github-dark`, which meant code stayed black in light mode.
 
 ## Verifying content changes
@@ -71,6 +73,7 @@ Build failures are not the risk here; silent content loss is. After touching mar
 - `grep -c '<math'` should be 9 in `public/2019/01/MMdata/index.html` and **0** in every other post.
 - Confirm all ten legacy post aliases (`public/<Slug>/index.html`) plus `/archives/` and `/year-archive/` still emit a redirect.
 - `grep -o 'class=chroma' | wc -l` should equal the `<pre` count (52 / 52) — a mismatch means a lexer or the chroma CSS went missing.
+- `grep -rl livereload public` must be 0, and none of the three drafts (`JuNo`, `NetCDF4`, `Support_latex_in_github-pages`) may have a page in `public/` — both mean a `hugo server -D` was running during the build.
 - `--minify` strips attribute quotes, so verification patterns must tolerate both: `src="?/images/[^" >]*`, not `src="/images/…"`.
 
 Note `zsh` is the shell here and does not word-split unquoted variables, so `for x in $LIST` iterates once over the whole string. Use explicit literals or arrays in verification loops.
@@ -79,5 +82,4 @@ Note `zsh` is the shell here and does not word-split unquoted variables, so `for
 
 - Three image files in `static/images/` are no longer referenced by any post: `MMdata/N-S_E.png`, `MMdata/OGCM.JPG` (a duplicate of the referenced `OGCM.png`), and `RNN_Wind/image-20190402160904227.png`. Left in place deliberately; delete only if the author confirms.
 - The repo has **no LICENSE file**. The old root `LICENSE` (MIT, Michael Rose) covered the removed Minimal Mistakes theme, not the author's posts, and was deleted with the rest of the Jekyll tree. Add one if the posts should carry an explicit license.
-- Tag casing is inconsistent in source (`fvcom` vs `WRF` vs `DeepLearning`) and Hugo title-cases terms, so the tag page shows `Fvcom`, `Pytorch`, `Netcdf`. 18 of 21 tags have a single post. Normalising them was deliberately left to the author.
 - `content/about.md` is a drafted stub. The present affiliation in it is **inferred from the author's email domain**; the post bylines are all from an earlier institution. An HTML comment at the top of the file marks what is assumed.

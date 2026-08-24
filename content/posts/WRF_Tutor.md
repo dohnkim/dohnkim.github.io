@@ -3,7 +3,7 @@ title: WRF ARW V4 로 태풍 솔릭(Soulik) 모의해 보기
 description: "WRF ARW V4.1로 태풍 솔릭을 모의하는 전 과정. 모델과 WPS의 설치·구성부터 실행까지 다룬, 이 블로그에서 가장 긴 튜토리얼입니다."
 summary: "WRF ARW V4.1로 태풍 솔릭을 모의하는 전 과정. 모델과 WPS의 설치·구성부터 실행까지 다룬, 이 블로그에서 가장 긴 튜토리얼입니다."
 author: 김동훈, 문일주
-tags: [WRF, Soulik]
+tags: [수치모델, WRF, Soulik]
 date: 2019-04-29
 slug: "WRF_Tutor"
 aliases: ["/WRF_Tutor/"]

@@ -3,7 +3,7 @@ title: ROMS 로 태풍 솔릭(Soulik) 시기의 해양순환 모의해 보기
 description: "ROMS 3.6으로 태풍 솔릭 시기의 해양순환을 모의합니다. 환경 설정과 컴파일부터 실행까지 그대로 따라 할 수 있게 정리했습니다."
 summary: "ROMS 3.6으로 태풍 솔릭 시기의 해양순환을 모의합니다. 환경 설정과 컴파일부터 실행까지 그대로 따라 할 수 있게 정리했습니다."
 author: 김동훈, 문일주
-tags: [ROMS, Soulik]
+tags: [수치모델, ROMS, Soulik]
 date: 2019-07-25
 slug: "ROMS_Tutor"
 aliases: ["/ROMS_Tutor/"]

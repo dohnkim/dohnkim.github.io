@@ -3,7 +3,7 @@ title: 인공지능 딥러닝을 이용한 엘니뇨 예측시스템 개발
 description: "GRU 순환신경망으로 Nino 3.4 해역의 해수면온도 이상을 8개월 앞까지 예측한 연구. 2017년 한국기상학회 추계학술대회 발표 자료입니다."
 summary: "GRU 순환신경망으로 Nino 3.4 해역의 해수면온도 이상을 8개월 앞까지 예측한 연구. 2017년 한국기상학회 추계학술대회 발표 자료입니다."
 author: 김동훈, 우승범
-tags: [Nino3.4,SST,RNN,DeepLearning]
+tags: [딥러닝, 엘니뇨, RNN, SST]
 date: 2017-10-25
 slug: "RNN_Nino34"
 aliases: ["/RNN_Nino34/"]

@@ -3,7 +3,7 @@ title: Anaconda, Jupyter (Notebook or Lab), and PyTorch
 description: "Jupyter Notebook의 마크다운 셀과 코드 셀, 그리고 운영체제 명령을 함께 쓰는 방법까지 화면 예시로 정리한 입문 노트."
 summary: "Jupyter Notebook의 마크다운 셀과 코드 셀, 그리고 운영체제 명령을 함께 쓰는 방법까지 화면 예시로 정리한 입문 노트."
 author: 김동훈
-tags: [python,anaconda,jupyter,pytorch]
+tags: [개발환경, Python, Anaconda, Jupyter]
 date: 2019-01-23
 slug: "JuNo"
 draft: true
