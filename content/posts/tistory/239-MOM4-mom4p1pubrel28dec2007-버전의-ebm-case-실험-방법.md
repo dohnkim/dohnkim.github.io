@@ -29,12 +29,12 @@ needs_review: "codeblocks"   # 셸 명령이 평문이라 코드 블록으로 �
    1. 107번째 줄에 있는 ';' 기호를 삭제
 4. 'src/shared/fms/fms_io.F90' 을 다음과 같이 수정
    1. 1679번째 줄의 "end subroutine read_data_1d_new"의 바로 위에 다음 삽입  
-data(:) = data_3d(:,1,1)
+      data(:) = data_3d(:,1,1)
 5. 컴파일 시작! (exp 디렉토리 아래에 있는 mom4p1_ebm_compile.csh 를 실행한다.)
 6. 'exp/mom4p1_ebm_run.csh' 을 다음과 같이 수정한다.
    1. set platform = pgi
    2. set name = mom4p1_ebm
    3. set inputDataDir = your_PREPROCESSING_DATA_path/preprocessing
    4. mpirun -np $npes -hostfile your_path/hostnames $XD1LAUNCHER $executable:t  
-Cray XD1 리눅스 서버의 경우는 XD1LAUNCHER로 실행해야 함
+      Cray XD1 리눅스 서버의 경우는 XD1LAUNCHER로 실행해야 함
 7. 모형 실행!

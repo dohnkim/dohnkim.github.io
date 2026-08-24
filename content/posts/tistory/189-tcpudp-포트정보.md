@@ -11,4 +11,4 @@ tistory_id: 189
 
 |  |
 | --- |
-| 방화벽 사용이나  IP 공유시 포트 포워딩이 필요합니다. 이런 정보가 정리가 잘되어 있는 곳이네요.  <http://www.chebucto.ns.ca/~rakerman/port-table.html> |
+| 방화벽 사용이나 IP 공유시 포트 포워딩이 필요합니다. 이런 정보가 정리가 잘되어 있는 곳이네요.  <http://www.chebucto.ns.ca/~rakerman/port-table.html> |

@@ -30,25 +30,25 @@ needs_review: "codeblocks"   # 셸 명령이 평문이라 코드 블록으로 �
    참고로, ATLb 실험의 구성은 다음과 같다.  
    - 해상도 : 2-degree horizontal & 16 coordinate surface in the vertical  
    - Forcing data : COADS,   
-relaxation to Levitus clim. in boundary zones,   
-relaxation to Levitus surface salinity.  
+    relaxation to Levitus clim. in boundary zones,   
+    relaxation to Levitus surface salinity.  
    - Initial Data : summer Levitus climatological interface pressure, salinity, and temperature.  
    - The mixed-layer formulation is KPP.
 4. 컴파일을 하기 위해서 다음과 같이 실행한다.  
    %cd $HYCOMHOME/ATLb2.00/src_2.1.03_22one  
    %vi Make.com ; ARCH 환경변수를 수정한다. 본 설명에서는 intel 버전에 맞게 수정한다.  
-; 기본으로 되어 있는 setenv ARCH sp3를 주석 처리하고,  
-; setenv ARCH intel 의 주석을 제거한다.  
-; 컴파일러는 pgf 를 사용할 수 있게 설정되어 있어야 한다.  
-; PGI 컴파일러에서 "**-Wl,-Bstatic**" 이 있을 경우 link가 안되므로 이 부분을 지운다.  
+    ; 기본으로 되어 있는 setenv ARCH sp3를 주석 처리하고,  
+    ; setenv ARCH intel 의 주석을 제거한다.  
+    ; 컴파일러는 pgf 를 사용할 수 있게 설정되어 있어야 한다.  
+    ; PGI 컴파일러에서 "**-Wl,-Bstatic**" 이 있을 경우 link가 안되므로 이 부분을 지운다.  
    %./Make.com >& Make.log
 5. 015.com 화일을 다음과 같이 수정한다.  
    %cd $HYCOMHOME/ATLb2.00/expt_01.5  
    %vi 015.com  
-5줄: if (`which C | cut -c 1-2` == "**C:**") then  
-6줄:   if (-e \**${HYCOMHOME}**/ALL/bin/C) then  
-7줄:     set path = ( ${path} \**${HYCOMHOME}**/ALL/bin )  
-113줄: setenv P \**${HYCOMHOME}**/${R}/expt_01.5/data <-- Linux 시스템의 경우
+    5줄: if (`which C | cut -c 1-2` == "**C:**") then  
+    6줄: if (-e \**${HYCOMHOME}**/ALL/bin/C) then  
+    7줄: set path = ( ${path} \**${HYCOMHOME}**/ALL/bin )  
+    113줄: setenv P \**${HYCOMHOME}**/${R}/expt_01.5/data <-- Linux 시스템의 경우
 6. 모형의 실험 시작과 끝, 그리고 간격을 조절하기 위한 LIST화일을 다음과 같이 만든다.  
    HYCOM에서 제공하는 mlist 의 명령을 이용하여 만드는데 이 명령은  
    hycom_2.2.18_ALL.tar.gz을 풀면 bin 디렉토리 아래에 포함되어 있다.  

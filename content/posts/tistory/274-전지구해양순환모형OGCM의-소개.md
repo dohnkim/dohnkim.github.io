@@ -13,15 +13,13 @@ tistory_id: 274
 
 [OGCM 소개]
 
-   전지구 대순환모형(Ocean General Circulation Model, OGCM)은 수치계산의 편의성을 도모하기 위하여 대부분 정수역학을 따르는 원시방정식(hydrostatic primitive equations)을 사용한다. 연직방향으로 지오포텐셜(z- or height) 좌표계를 사용하는 모형들이 가장 많으며 최근에는 지형추적(terrain-following, ![](/images/tistory/274/math_uf_1363673515820.png))과 등밀도(isopycnal)에 따른 좌표계를 사용하는 모형들도 개발되고 있다.
+전지구 대순환모형(Ocean General Circulation Model, OGCM)은 수치계산의 편의성을 도모하기 위하여 대부분 정수역학을 따르는 원시방정식(hydrostatic primitive equations)을 사용한다. 연직방향으로 지오포텐셜(z- or height) 좌표계를 사용하는 모형들이 가장 많으며 최근에는 지형추적(terrain-following, ![](/images/tistory/274/math_uf_1363673515820.png))과 등밀도(isopycnal)에 따른 좌표계를 사용하는 모형들도 개발되고 있다.
 
 전지구 대순환모형에서 사용되는 일반화된 비점성 정수역학 원시방정식은 다음과 같으며 ![](/images/tistory/274/math_uf_1363673590948.png)는 지오포텐셜 좌표계의 경우 ![](/images/tistory/274/math_uf_1363673644179.png), 지형추적 좌표계의 경우 ![](/images/tistory/274/math_uf_1363673515820_1.png), 등밀도 좌표계의 경우 ![](/images/tistory/274/math_uf_1363673669387.png)를 의미한다.
 
 ![](/images/tistory/274/geqs.png)
 
-  
-
-  해양순환모형에는 전지구 대순환모형 이 외에도 지역순환모형(Regional Ocean Circulation Model)인 ECOM-si, POM, ROMS 등이 있으며, 국지 또는 연안 순환모형(Coastal Ocean Circulation Model)인 ADCIRC, FVCOM, SELFE 등의 수많은 모형들이 존재한다. 여기에서는 수많은 해양순환모형들 중에서 전지구를 대상으로 하는 대순환모형(OGCM)에 대해서만 그 주요특징들을 간략하게 설명하도록 하겠다. 모형의 설명 순서는 알파벳 순으로 나열하였다.
+해양순환모형에는 전지구 대순환모형 이 외에도 지역순환모형(Regional Ocean Circulation Model)인 ECOM-si, POM, ROMS 등이 있으며, 국지 또는 연안 순환모형(Coastal Ocean Circulation Model)인 ADCIRC, FVCOM, SELFE 등의 수많은 모형들이 존재한다. 여기에서는 수많은 해양순환모형들 중에서 전지구를 대상으로 하는 대순환모형(OGCM)에 대해서만 그 주요특징들을 간략하게 설명하도록 하겠다. 모형의 설명 순서는 알파벳 순으로 나열하였다.
 
 □ C-GOLDSTEIN : The C-GOLDSTEIN project
 
@@ -93,8 +91,8 @@ MITgcm은 다른 해양순환모형에 비하여 선도적인 특징을 가지�
 
 ![](/images/tistory/274/MITgcm2.png)
 
-대기와 해양의 역학코드를 통일하고                       물리코드만 독립하여 개발하는 구성도 에서부터  
-비정수역학체계의 지원으로 국지적 현상                 지구규모의 현상까지 모의 가능     
+대기와 해양의 역학코드를 통일하고 물리코드만 독립하여 개발하는 구성도 에서부터  
+비정수역학체계의 지원으로 국지적 현상  지구규모의 현상까지 모의 가능
 
 □ MOM (GFDL Modular Ocean Model)
 
@@ -160,7 +158,7 @@ GFDL MOM의 초기버전인 Bryan, Cox, Semtner and Chervin 모형으로부터 �
 
 ![](/images/tistory/274/POP2.jpg)
 
-dipolar grid                                                  tripolar grid
+dipolar grid tripolar grid
 
 □ Poseidon
 

@@ -20,7 +20,7 @@ o VSRF (Very Short-Range Forecast, 초단기 예측)
 그림. VSRF 단기강우예측의 기본 알고리즘
 
   
-참고문헌 : <http://kwra.or.kr/data/200709/02%C6%AF%C1%FD01.PDF> 
+참고문헌 : <http://kwra.or.kr/data/200709/02%C6%AF%C1%FD01.PDF>
   
 
 \#초단기

@@ -85,7 +85,7 @@ tistory_id: 28
 
   
   
-**-  How to set up input data which is prepared by GFDL**  
+**- How to set up input data which is prepared by GFDL**  
 
 %cd $MOMpath/EXP/$myEXP/PREP_UPDATES
 
@@ -135,7 +135,7 @@ tistory_id: 28
 
   
 **- How to set up scripps topography data**  
-  ......  
+......  
   
 **- How to change MOM2 resolution**  
 

@@ -10,7 +10,7 @@ tistory_id: 218
 ---
 
 o SCAN: 실황예측시스템 또는 대류성호우 추적 및 예측시스템   
-(System for Convection Analysis and Nowcasting)  
+ (System for Convection Analysis and Nowcasting)  
   
 o 예보요소: 대류성 호우 경로  
   

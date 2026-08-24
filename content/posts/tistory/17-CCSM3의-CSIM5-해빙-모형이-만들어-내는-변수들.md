@@ -114,7 +114,7 @@ Tsfc:comment = "Tf is averaged in if no ice is present" ;
 Tsfc:cell_methods = "time:mean" ;  
 float aice(time, nlat, nlon) ;  
 aice:units = "%" ;  
-aice:long_name = "ice area  (aggregate)" ;  
+aice:long_name = "ice area (aggregate)" ;  
 aice:coordinates = "TLON TLAT time" ;  
 aice:missing_value = 1.e+30f ;  
 aice:_FillValue = 1.e+30f ;  
@@ -529,7 +529,7 @@ aice1:long_name = "ice area (category 1)" ;
 aice1:coordinates = "TLON TLAT time" ;  
 aice1:missing_value = 1.e+30f ;  
 aice1:_FillValue = 1.e+30f ;  
-aice1:comment = "0.000   m < hi Cat  1 < 0.645   m" ;  
+aice1:comment = "0.000 m < hi Cat 1 < 0.645 m" ;  
 aice1:cell_methods = "time:mean" ;  
 float aice2(time, nlat, nlon) ;  
 &nb**

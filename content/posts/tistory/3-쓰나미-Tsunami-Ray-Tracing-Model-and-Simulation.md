@@ -21,8 +21,8 @@ tistory_id: 3
   
 1. allpac.f의 몇몇 variables를 수정하고 run을 시키면 c.bin, dcdf.bin, dcdt.bin의 결과 화일을 얻을 수 있다.   
    - maxlat, maxlon - 위도와 경도의 범위를 간격으로 나눈 값 (nlat, nlon) 보다 크면 됨.   
-nlat = int((alat1 - alat0)/(latm/60.) + 0.5) + 1  
-nlon = int((alon1 - alon0)/(lonm/60.) + 0.5) + 1
+     nlat = int((alat1 - alat0)/(latm/60.) + 0.5) + 1  
+     nlon = int((alon1 - alon0)/(lonm/60.) + 0.5) + 1
    - alon0, alon1, lonm - 주어진 지역의 서쪽과 동쪽의 경도(degree), 경도 간격(minute)
    - alat0, alat1, latm - 주어진 지역의 남쪽과 북쪽의 위도(degree), 위도 간격(minute)
 2. rtrace.f의 몇몇 variables를 수정하고 run을 시키면 ray2.xy, time.xy의 결과 화일을 얻을 수 있다.   

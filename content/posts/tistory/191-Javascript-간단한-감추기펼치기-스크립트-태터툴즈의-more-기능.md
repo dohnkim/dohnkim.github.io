@@ -11,8 +11,8 @@ tistory_id: 191
 
 <script type="text/javascript" language="JavaScript">  
 function layer_toggle(obj) {  
-if (obj.style.display == 'none') obj.style.display = 'block';  
-else if (obj.style.display == 'block') obj.style.display = 'none';  
+ if (obj.style.display == 'none') obj.style.display = 'block';  
+ else if (obj.style.display == 'block') obj.style.display = 'none';  
 }  
 </script>  
   

@@ -35,7 +35,7 @@ Here at Lamont I did install and run both CCSM2.0.1 and CCSM3.0 on a Linux clust
 using the PGI compilers.  
   
 However, our platforms are different.  
-Here we have a 32-node cluster.    
+Here we have a 32-node cluster.   
 The nodes have dual Athlon MP (x86, 32bit) 1.2GHz cpus, from the days before hypertheading,  
 with 1GB or memory.  
 Our interconnect is Myrinet 2000, and we have MPICH-GM 2.1.5 (not P4).  
@@ -52,12 +52,12 @@ Note that our validation included not only the 5-day "test.1a" run, but also a s
 When compiled with PGI 5.1-6, the ocean of those longer runs freezes, and you get an ice age   
 (actually a snowball Earth) in a few months!  
 Here my experience may differ from George Carr's.  
-The same subroutines  that were incorrectly compiled by PGI 5.1-6   
+The same subroutines that were incorrectly compiled by PGI 5.1-6   
 are present in both CCSM2.0.1 and CCSM3.0 versions of POP.  
 (The code is right, the compilation was wrong.)  
 I wonder if the same fortuitous ice age wouldn't be produced also by CCSM3.0, when compiled with PGI 5.1-6.  
-However, I never compiled  CCSM3.0 with 5.1-6, only with 5.2-4.  
-The good news is that the problem  (freezing ocean, fake ice age) doesn't happen with PGI 5.2-4.  
+However, I never compiled CCSM3.0 with 5.1-6, only with 5.2-4.  
+The good news is that the problem (freezing ocean, fake ice age) doesn't happen with PGI 5.2-4.  
   
 I have discussed these and other compilation issues with PGI.  
 Finally the dust settled down with version 5.2-4,  
@@ -108,7 +108,7 @@ It may be worth asking them.)
 3) Have you changed the way POP does I/O, to funnel it to a single processor?  
 We leaned this the hard way, after a long debugging campaign of our restart runs.  
   
-4)  Make sure your mpirun command is launching all the processes on the correct nodes,  
+4) Make sure your mpirun command is launching all the processes on the correct nodes,  
 and that all of them are getting the environment variables they need.  
 The correct implementation of MPMD using the "pgfile" is a subtle point.  
 In particular, I had to send to the nodes (i.e. to each executable), as environment variables via "pgfile",   
@@ -197,7 +197,7 @@ Each node has:
 hyperthreading turned on, so /proc reports 4 chips).   
 2 GB memory   
   
-The nodes are connected with 100  Megabit Ethernet   
+The nodes are connected with 100 Megabit Ethernet   
 (which we plan to upgrade to gigabit if we can   
 get the model running).   
   
@@ -219,28 +219,28 @@ j. Run the model, execute models simultaneously allocating CPUs
 Wed Feb 23 17:48:49 PST 2005 -- CSM EXECUTION BEGINS HERE   
 start mpirun   
 (shr_msg_chdir) chdir for model = cpl   
-(shr_msg_chdir) changed cwd to      /home/zan/ccsm/run/linux_test/cpl   
+(shr_msg_chdir) changed cwd to /home/zan/ccsm/run/linux_test/cpl   
 t_setoption: option disabled: Usr Sys   
 (shr_msg_chdir) chdir for model = atm   
-(shr_msg_chdir) changed cwd to      /home/zan/ccsm/run/linux_test/atm   
+(shr_msg_chdir) changed cwd to /home/zan/ccsm/run/linux_test/atm   
 t_setoption: option disabled: Usr Sys   
 (shr_msg_chdir) chdir for model = lnd   
-(shr_msg_chdir) changed cwd to      /home/zan/ccsm/run/linux_test/lnd   
+(shr_msg_chdir) changed cwd to /home/zan/ccsm/run/linux_test/lnd   
 (shr_msg_chdir) chdir for model = ocn   
-(shr_msg_chdir) changed cwd to      /home/zan/ccsm/run/linux_test/ocn   
+(shr_msg_chdir) changed cwd to /home/zan/ccsm/run/linux_test/ocn   
 (shr_msg_chdir) chdir for model = ocn   
-(shr_msg_chdir) changed cwd to      /home/zan/ccsm/run/linux_test/ocn   
+(shr_msg_chdir) changed cwd to /home/zan/ccsm/run/linux_test/ocn   
 (shr_msg_chdir) chdir for model = ocn   
-(shr_msg_chdir) changed cwd to      /home/zan/ccsm/run/linux_test/ocn   
+(shr_msg_chdir) changed cwd to /home/zan/ccsm/run/linux_test/ocn   
 (shr_msg_chdir) chdir for model = ocn   
-(shr_msg_chdir) changed cwd to      /home/zan/ccsm/run/linux_test/ocn   
+(shr_msg_chdir) changed cwd to /home/zan/ccsm/run/linux_test/ocn   
 (shr_msg_chdir) chdir for model = ice   
-(shr_msg_chdir) changed cwd to      /home/zan/ccsm/run/linux_test/ice   
-p1_6591:  p4_error: net_recv read:  probable EOF on socket: 1   
-p3_5984:  p4_error: net_recv read:  probable EOF on socket: 1   
+(shr_msg_chdir) changed cwd to /home/zan/ccsm/run/linux_test/ice   
+p1_6591: p4_error: net_recv read: probable EOF on socket: 1   
+p3_5984: p4_error: net_recv read: probable EOF on socket: 1   
 rm_l_2_6414: (10.902192) net_send: could not write to fd=8, errno = 9   
-   p4_error: latest msg from perror: Bad file descriptor   
-rm_l_2_6414:  p4_error: net_send write: -1   
+p4_error: latest msg from perror: Bad file descriptor   
+rm_l_2_6414: p4_error: net_send write: -1   
 Received disconnect from 10.255.255.252: Command terminated on signal 11.   
 Received disconnect from 10.255.255.251: Command terminated on signal 13.   
 Received disconnect from 10.255.255.247: Command terminated on signal 13.   

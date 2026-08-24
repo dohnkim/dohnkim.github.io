@@ -131,7 +131,9 @@ def normalize(soup: BeautifulSoup, pid: int, warn: list[str]) -> None:
     for node in list(soup.find_all(string=True)):
         if node.parent.name in ("code", "pre"):
             continue
-        fixed = re.sub(r"(^|\n)(\s*)(#{1,6})(?=\s|\S)", r"\1\2\\\3", str(node))
+        # &nbsp; 로 만든 들여쓰기는 마크다운에서 코드 블록이 된다. 한 칸으로 눌러 둔다.
+        fixed = re.sub("\u00a0+", " ", str(node))
+        fixed = re.sub(r"(^|\n)(\s*)(#{1,6})(?=\s|\S)", r"\1\2\\\3", fixed)
         if fixed != str(node):
             node.replace_with(NavigableString(fixed))
 
@@ -201,10 +203,20 @@ def postprocess(md: str, warn: list[str]) -> str:
     md = re.sub(r"(?<=\S)\n(-{3,}[ \t]*)$", r"\n\n\1", md, flags=re.M)
     # 줄머리 4칸 이상은 마크다운에서 코드 블록이 된다. 이 코퍼스에는 <pre> 가 하나도
     # 없으므로 들여쓴 코드 블록은 전부 &nbsp; 가 만든 사고다.
-    out = []
+    # 목록 이어쓰기는 들여쓰기가 정상이지만, 목록 밖의 4칸 이상 들여쓰기는
+    # 이 코퍼스에 <pre> 가 하나도 없다는 점에서 전부 사고다.
+    out, in_list = [], False
     for line in md.split("\n"):
-        if re.match(r"^[ \t]{4,}\S", line) and not line.lstrip().startswith(("-", "*", "1.", ">")):
-            line = line.lstrip()
+        stripped = line.lstrip()
+        if not stripped:
+            pass                                  # 빈 줄은 목록 상태를 유지한다
+        elif re.match(r"^([-*]|\d+\.)\s", stripped) and len(line) - len(stripped) < 4:
+            in_list = True
+        elif len(line) - len(stripped) == 0:
+            in_list = False
+        if re.match(r"^[ \t]{4,}\S", line) and not in_list:
+            line = stripped
+            warn.append("목록 밖 들여쓰기를 폄 (코드 블록 오인 방지)")
         out.append(line)
     md = "\n".join(out)
     md = re.sub(r"\n{3,}", "\n\n", md)

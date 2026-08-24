@@ -70,17 +70,17 @@ ECT)메타테그에 정보를 넣는 방법도 있습니다.
   
 검색로봇의 이름  
   
-네이버    cowbot  
+네이버 cowbot  
   
-구글        Googlebot  
+구글 Googlebot  
   
-msn로봇  MSNBot  
+msn로봇 MSNBot  
   
-야후봇    Slurp  
+야후봇 Slurp  
   
 엠파스봇 empas  
   
-첫눈봇     1Noonbot 1.0
+첫눈봇 1Noonbot 1.0
   
 
 \#WWW
