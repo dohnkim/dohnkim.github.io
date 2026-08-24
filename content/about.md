@@ -1,53 +1,117 @@
 ---
 title: "소개"
-description: "김동훈 — 수치예보와 해양순환모델, 그리고 딥러닝"
-showTableOfContents: false
+description: "김동훈 — 대기·해양 수치모델과 딥러닝"
+showTableOfContents: true
 showDate: false
 showAuthor: false
 showReadingTime: false
 showPagination: false
 showTaxonomies: false
+aliases: ["/notice/69/", "/notice/70/", "/notice/71/"]
 ---
 
 <!--
-  초안입니다. 아래 내용은 이 블로그에 공개된 글과 저자 서명에서 확인되는 사실만으로
-  구성했습니다. 다음 항목은 **추정**이므로 확인해 주세요:
-   - 현재 소속을 "제주대학교"로 적었습니다. 근거는 이메일 도메인(jejunu.ac.kr)이며,
-     블로그 글의 서명은 모두 2017~2019년 인하대학교 시절의 것입니다.
-   - 직함(교수/연구원 등)은 근거가 없어 적지 않았습니다.
-   - 학위, 경력, 연도는 근거가 없어 비워 두었습니다.
+  이 페이지는 티스토리의 "후니가 걸어온 길"(/notice/70)과 "인사말"(/notice/71)을
+  옮겨 정리한 것입니다. 원문은 2007년에 쓰이고 2012년까지 논문이 추가된 상태라
+  그 뒤가 비어 있습니다. 확인이 필요한 곳:
+
+   1) **현재 소속** — 원문은 "현재 연세대학교 …연구교수"이지만 2007년 기준입니다.
+      2017~2019년 블로그 글의 서명은 "인하대학교"이고, 지금 쓰시는 메일은
+      jejunu.ac.kr 입니다. 아래 "지금 하는 일"의 소속을 채워 주세요.
+   2) **2013년 이후 경력·논문** — 원문에 없습니다.
+   3) 논문 PDF 링크는 home.dhkim.info 가 응답하지 않아 전부 뺐습니다.
+      DOI 가 있는 것만 링크로 두었고, 나머지는 서지사항만 남겼습니다.
 -->
 
 ## 김동훈
 
-대기와 해양을 수치로 푸는 일을 합니다. 지역 규모의 기상·해양 순환 모델을 직접
-설치하고 돌리는 쪽과, 그렇게 얻은 자료를 인공신경망에 학습시켜 예측에 써 보는
-쪽을 함께 들여다보고 있습니다.
+대기와 해양을 수치로 푸는 일을 합니다. 해안·해양공학에서 출발해
+대기대순환모형과 해양순환모형, 그리고 둘을 붙인 접합모형을 개발하고 운용해 왔고,
+최근에는 그렇게 쌓인 자료를 인공신경망에 학습시켜 예측에 써 보고 있습니다.
 
-## 다루는 것들
+이 블로그의 전신은 2006년 3월에 시작한 [블로그](https://www.dhkim.info)입니다.
+그 전에는 별도의 홈페이지가 있었습니다. 오래된 글의 첨부파일 링크는
+당시 자체 운영하던 서버가 사라져 대부분 열리지 않습니다.
 
-**수치모델**
-: WRF ARW — 태풍 사례의 대기 모의
-: ROMS · pyroms — 지역 해양순환 모의와 격자·초기치·경계치 준비
-: FVCOM · POM — 비구조 격자 해양모델의 코드 구조
+<!-- TODO: 현재 소속과 하시는 일을 한두 문장으로 -->
 
-**딥러닝**
-: 순환신경망(RNN-GRU)을 이용한 Nino 3.4 해수면온도 이상의 중기 예측
-: AWS 관측자료를 이용한 초단기 풍속 예측
-: TensorFlow, PyTorch
+## 걸어온 길
 
-**자료와 도구**
-: NetCDF·HDF5 등 해양–대기 자료 형식, 과학 자료의 시각화, Anaconda/Jupyter 기반 분석 환경
+- 연세대학교 대기과학과 지구환경연구소 **연구교수** — 대기–해양 결합모형 개발 및 물리모수화 개선
+- 기상청 **기후예측과** 기상연구관 — 차세대 계절예측시스템 개발, 이상기후 분석
+- 기상청 국립기상연구소 **예보연구팀** 기상연구관 — 수치예보모형 개발
+- 기상청 **슈퍼컴퓨터팀** 기상연구관 — 기상용 슈퍼컴퓨터 최적화 및 효율화
+- 일본 **전력중앙연구소(CRIEPI)** 환경과학연구소 선임(특별계약)연구원 — 기후변화, 고해상도 해양모형
+- 서울대학교 **기후환경시스템연구센터**(대기과학과) 박사후연구원 — 해양–대기 접합모형 개발 (지도: 강인식)
+- 연세대학교 **지구환경연구소**(대기과학과) 박사후연구원 — 대기대순환모형 최적화 (지도: 김정우)
 
-## 발표
+### 학위
 
-- 김동훈, 우승범 — [인공지능 딥러닝을 이용한 엘니뇨 예측시스템 개발](/2017/10/RNN_Nino34/), 2017년 한국기상학회 추계학술대회
-- 김동훈, 우승범 — [인공지능 딥러닝을 이용한 영종도의 초단기 풍속 예측성 연구](/2017/10/RNN_Wind/), 2017년 한국기상학회 추계학술대회
+- **박사** 성균관대학교 대학원 해안 및 해양공학 — 기후변화에 의한 해수면 변화 (지도: 최병호)
+- **석사** 성균관대학교 대학원 해안 및 해양공학 — 3차원 동해순환 연구
+- **학사** 성균관대학교 토목환경공학과
 
-WRF와 ROMS 튜토리얼, pyroms 설치 문서는 문일주(제주대학교)와 함께 작성했습니다.
+## 학위논문
+
+- Kim, D.-H., 1999: *Sea Level Change due to Global Warming in the Northwestern Pacific Ocean.*
+  Ph.D. thesis, Sungkyunkwan University.
+- Kim, D.-H., 1995: *A Study on Diagnostic Three-Dimensional Baroclinic Circulation Model of the East Sea.*
+  M.S. thesis, Sungkyunkwan University. (in Korean)
+
+## 논문
+
+- Jang, Y.-S., J.-S. Kug, Y.-H. Kim, and **D.-H. Kim**, 2012: Simulation of two types of El Niño
+  from different convective parameters. *Asia-Pacific Journal of Atmospheric Sciences.*
+- Ham, Y.-G., J.-S. Kug, D. Kim, Y.-H. Kim, and **D.-H. Kim**, 2012: What controls phase-locking
+  of ENSO to boreal winter in coupled GCMs? *Climate Dynamics.*
+  [doi:10.1007/s00382-012-1420-2](https://doi.org/10.1007/s00382-012-1420-2)
+- Kim, D., Y.-S. Jang, **D.-H. Kim**, Y.-H. Kim, M. Watanabe, F.-F. Jin, and J.-S. Kug, 2011:
+  El Niño–Southern Oscillation sensitivity to cumulus entrainment in a coupled general circulation model.
+  *J. Geophys. Res.*, **116**, D22112. (교신저자)
+  [doi:10.1029/2011JD016526](https://doi.org/10.1029/2011JD016526)
+- Noh, Y., E. Lee, **D.-H. Kim**, S.-Y. Hong, M.-J. Kim, and M.-L. Ou, 2011: Prediction of the diurnal
+  warming of sea surface temperature using an atmosphere–ocean mixed layer coupled model.
+  *J. Geophys. Res.*, **116**, C11023. [doi:10.1029/2011JC006970](https://doi.org/10.1029/2011JC006970)
+- Tsutsui, J., Y. Yoshida, **D.-H. Kim**, H. Kitabata, K. Nishizawa, and K. Maruyama, 2007:
+  Long-term climate response to stabilized and overshoot anthropogenic forcings beyond the 21st century.
+  *Climate Dynamics*, **28**, 199–214.
+- Nakashiki, N., **D.-H. Kim**, F. O. Bryan, Y. Yoshida, D. Tsumune, K. Maruyama, and H. Kitabata, 2006:
+  Recovery of thermohaline circulation under CO₂ stabilization and overshoot scenarios.
+  *Ocean Modelling*, **15**(3–4), 200–217.
+- **Kim, D.-H.**, 2006: 접합 대순환 모형의 국내 개발 현황 및 이를 이용한 기후변화 연구 동향.
+  *기후변화 뉴스레터*, **4**(3), 12–15.
+- Bryan, F. O., G. Danabasoglu, N. Nakashiki, Y. Yoshida, **D.-H. Kim**, J. Tsutsui, and S. C. Doney, 2006:
+  Response of the North Atlantic thermohaline circulation and ventilation to increasing carbon dioxide in CCSM3.
+  *Journal of Climate*, **19**, 2382–2397.
+- **Kim, D.-H.**, 2006: A study on the scientific visualization in ocean–atmospheric sciences.
+  *J. Korean Soc. of Visualization*, **4**(1), 3–7. (in Korean)
+- **Kim, D.-H.**, N. Nakashiki, Y. Yoshida, K. Maruyama, and F. O. Bryan, 2005: Regional cooling in the
+  South Pacific sector of the Southern Ocean due to global warming.
+  *Geophys. Res. Lett.*, **32**, L19607.
+- **Kim, D.-H.**, N. Nakashiki, D. Tsumune, Y. Yoshida, K. Maruyama, and F. O. Bryan, 2005:
+  Ocean climate change in the western North Pacific under the multi-century three-member ensemble predictions.
+  *J. Korean Meteor. Soc.*, **41**(2-1), 239–247.
+- Choi, B. H., **D.-H. Kim**, Y. J. Choi, and J. H. Yuk, 2005: Projections of ocean climate for the
+  northwestern Pacific Ocean. *Acta Oceanologica Sinica*, **24**, 134–145.
+- Choi, B. H., **D.-H. Kim**, and J. W. Kim, 2002: Regional responses of climate in the northwestern
+  Pacific Ocean to gradual global warming for a CO₂ quadrupling.
+  *J. Meteor. Soc. Japan*, **80**(6), 1427–1442.
+- Choi, B. H., **D.-H. Kim**, and Y. Fang, 1999: Tides in the East Asian Seas from a fine-resolution
+  global ocean tidal model. *Marine Technology Society Journal*, **33**(1), 36–44.
+- Choi, B. H., D. G. Kim, and **D.-H. Kim**, 1997: A numerical tidal model for the Southeast Asian Seas.
+  *J. Korean Soc. of Coastal and Ocean Engineers*, **9**(2), 63–73.
+
+## 학술대회 발표 (이 블로그에 정리한 것)
+
+- 김동훈, 우승범 — [인공지능 딥러닝을 이용한 엘니뇨 예측시스템 개발](/2017/10/RNN_Nino34/),
+  2017년 한국기상학회 추계학술대회
+- 김동훈, 우승범 — [인공지능 딥러닝을 이용한 영종도의 초단기 풍속 예측성 연구](/2017/10/RNN_Wind/),
+  2017년 한국기상학회 추계학술대회
+
+WRF·ROMS 튜토리얼과 pyroms 설치 문서는 문일주(제주대학교)와 함께 작성했습니다.
 
 ## 연락
 
-- 홈페이지 — [www.dhkim.info](http://www.dhkim.info)
+- 홈페이지 — [www.dhkim.info](https://www.dhkim.info)
 - GitHub — [@dohnkim](https://github.com/dohnkim)
 - GitLab — [@dohnkim](https://gitlab.com/dohnkim)
