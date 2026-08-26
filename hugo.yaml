@@ -109,7 +109,9 @@ params:
     links:
       - github: "https://github.com/dohnkim"
       - gitlab: "https://gitlab.com/dohnkim"
-      - link: "http://www.dhkim.info"
+      # www.dhkim.info 는 이제 이 사이트다. 자기 자신을 가리키는 링크는 쓸모가 없으므로
+      # 남아 있는 별개의 목적지인 티스토리 원본으로 돌린다.
+      - link: "https://dhkim.tistory.com"
 
   header:
     layout: "fixed-fill-blur"
