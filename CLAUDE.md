@@ -86,6 +86,19 @@ nobody notices.
 
 ## Verifying content changes
 
+**`python3 tools/verify_build.py` does all of this, and CI runs it between the build and the Pages
+upload — a failure blocks the deploy.** Run it locally the same way after any markup, theme, or
+bulk-content change. It derives every expectation from the source rather than hard-coding counts, so
+it keeps working as posts are added or published. It checks: dev-server contamination, leaked
+drafts, raw-HTML tags surviving per file, passthrough-delimiter count vs `<math>` count per file,
+every `/images/…` reference resolving, every internal `/YYYY/MM/slug/` link resolving, every alias
+emitting a redirect, no Tistory CDN URLs left, and code-fence count vs rendered `<pre>` count in the
+imported posts. Unreferenced images are a warning, not a failure.
+
+Verified to actually catch: `unsafe: false` (raw HTML stripped), building with `-D` (drafts leaked),
+a missing image file, and a deleted alias page. Adding `$` as a math delimiter is caught earlier
+still — `layouts/_markup/render-passthrough.html` calls `errorf`, so the build itself dies.
+
 Build failures are not the risk here; silent content loss is. After touching markup config, the theme, or bulk-editing posts:
 
 - Compare raw-tag counts between `content/posts/*.md` and `public/**/*.html` (`<center>`, `<iframe>`, `<br>`, `<table>`).
