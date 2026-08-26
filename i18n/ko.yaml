@@ -1,0 +1,17 @@
+# 테마의 i18n/ko.yaml 에 빠져 있는 문자열만 채운다.
+# Hugo 는 프로젝트 i18n 을 테마 위에 덮으므로 여기 적은 키만 바뀐다.
+#
+# 채우지 않은 나머지 21개는 이 사이트에서 렌더되지 않는다:
+#   article.zen_mode_title.*  showZenMode: false
+#   sharing.{bluesky,whatsapp,telegram,mastodon}  sharingLinks 에 없음
+#   admonition.*  본문에 admonition 단축코드를 쓰지 않음
+
+error:
+  404_home: "홈으로 가기"
+
+nav:
+  main_menu: "주 메뉴"
+  mobile_menu: "모바일 메뉴"
+  footer_menu: "푸터 메뉴"
+  close_menu: "메뉴 닫기"
+  toggle_submenu: "하위 메뉴 열고 닫기"
