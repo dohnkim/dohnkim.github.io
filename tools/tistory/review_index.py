@@ -159,6 +159,8 @@ def main() -> int:
     rows = []
     for f in glob.glob("content/posts/tistory/*.md"):
         src = pathlib.Path(f).read_text(encoding="utf-8")
+        if "\ndraft: true" not in src:
+            continue            # 이미 공개한 글은 검토 목록에 다시 올리지 않는다
         pid = int(re.search(r"^tistory_id: (\d+)$", src, re.M).group(1))
         slug = re.search(r'^slug: "(.*?)"$', src, re.M).group(1)
         d = re.search(r"^date: (\d{4})-(\d{2})-(\d{2})", src, re.M)
@@ -183,7 +185,7 @@ def main() -> int:
          "draft: true", "showTableOfContents: true", "showDate: false", "showAuthor: false",
          "showReadingTime: false", "showPagination: false", "showTaxonomies: false", "---", "",
          CSS.strip(), "",
-         f"티스토리에서 옮겨 온 **{len(rows)}편**입니다. 전부 초안이라 공개 사이트에는 나가지 않습니다.",
+         f"아직 공개하지 않은 **{len(rows)}편**입니다. 공개한 글은 이 목록에서 빠집니다.",
          "",
          "**공개할 글에 체크**하시면 아래 상자에 번호가 모입니다. "
          "다 고르신 뒤 「번호 복사」를 눌러 저에게 붙여 주세요.",

@@ -1,11 +1,12 @@
 ---
 title: "과학가시화용 Graphic Tools"
+description: "해양·대기 분야 과학가시화에 쓰는 2차원·3차원 그래픽 도구 목록."
+summary: "해양·대기 분야 과학가시화에 쓰는 2차원·3차원 그래픽 도구 목록."
 author: 김동훈
 date: 2006-04-17T23:45:41+09:00
 tags: [시각화]
 slug: "과학가시화용-Graphic-Tools"
 aliases: ["/47/", "/entry/과학가시화용-Graphic-Tools/"]
-draft: true
 tistory_id: 47
 ---
 

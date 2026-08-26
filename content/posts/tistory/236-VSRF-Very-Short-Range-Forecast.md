@@ -1,11 +1,12 @@
 ---
 title: "VSRF (Very Short-Range Forecast)"
+description: "기상청이 일본 기상청에서 도입한 초단기 강수예측 모형 VSRF. 지속성 강수 개념을 바탕으로 6시간 강수를 예측하는 원리와 입력자료를 정리했습니다."
+summary: "기상청이 일본 기상청에서 도입한 초단기 강수예측 모형 VSRF. 지속성 강수 개념을 바탕으로 6시간 강수를 예측하는 원리와 입력자료를 정리했습니다."
 author: 김동훈
 date: 2007-12-13T15:06:15+09:00
 tags: [수치예보, 초단기예측]
 slug: "VSRF-Very-Short-Range-Forecast"
 aliases: ["/236/", "/entry/VSRF-Very-Short-Range-Forecast/"]
-draft: true
 tistory_id: 236
 ---
 

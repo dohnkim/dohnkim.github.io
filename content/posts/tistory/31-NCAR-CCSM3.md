@@ -1,11 +1,12 @@
 ---
 title: "NCAR CCSM3"
+description: "NCAR CCSM3의 구성 요소와 해상도, 그리고 리눅스 클러스터에 설치할 때 부딪히는 문제들."
+summary: "NCAR CCSM3의 구성 요소와 해상도, 그리고 리눅스 클러스터에 설치할 때 부딪히는 문제들."
 author: 김동훈
 date: 2006-04-17T22:45:00+09:00
 tags: [수치모델, 접합모델]
 slug: "NCAR-CCSM3"
 aliases: ["/31/", "/entry/NCAR-CCSM3/"]
-draft: true
 tistory_id: 31
 ---
 

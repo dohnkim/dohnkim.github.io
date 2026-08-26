@@ -1,11 +1,12 @@
 ---
 title: "Classification by Model Characteristics"
+description: "해양순환모형을 연직·수평 좌표계, 연직 확산, 난류 종결 방식 등 특성별로 분류한 표."
+summary: "해양순환모형을 연직·수평 좌표계, 연직 확산, 난류 종결 방식 등 특성별로 분류한 표."
 author: 김동훈
 date: 2006-03-15T18:11:57+09:00
 tags: [수치모델]
 slug: "Classification-by-Model-Characteristics"
 aliases: ["/9/", "/entry/Classification-by-Model-Characteristics/"]
-draft: true
 tistory_id: 9
 ---
 

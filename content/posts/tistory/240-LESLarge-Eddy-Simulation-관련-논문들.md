@@ -1,11 +1,12 @@
 ---
 title: "LES(Large Eddy Simulation) 관련 논문들"
+description: "대규모 에디 모사(LES) 관련 국내외 논문 목록. 내려받기 링크는 소실되었습니다."
+summary: "대규모 에디 모사(LES) 관련 국내외 논문 목록. 내려받기 링크는 소실되었습니다."
 author: 김동훈
 date: 2008-03-10T17:58:53+09:00
 tags: [기상해양, 수치모델]
 slug: "LESLarge-Eddy-Simulation-관련-논문들"
 aliases: ["/240/", "/entry/LESLarge-Eddy-Simulation-관련-논문들/"]
-draft: true
 tistory_id: 240
 ---
 

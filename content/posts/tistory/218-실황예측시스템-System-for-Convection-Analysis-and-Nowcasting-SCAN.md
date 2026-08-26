@@ -1,11 +1,12 @@
 ---
 title: "실황예측시스템 (System for Convection Analysis and Nowcasting, SCAN)"
+description: "대류성 호우의 경로를 1시간 앞까지 예측하는 실황예측시스템 SCAN의 구성과 예보 목표."
+summary: "대류성 호우의 경로를 1시간 앞까지 예측하는 실황예측시스템 SCAN의 구성과 예보 목표."
 author: 김동훈
 date: 2007-03-24T18:53:55+09:00
 tags: [수치예보, 초단기예측]
 slug: "실황예측시스템-System-for-Convection-Analysis-and-Nowcasting-SCAN"
 aliases: ["/218/", "/entry/실황예측시스템-System-for-Convection-Analysis-and-Nowcasting-SCAN/"]
-draft: true
 tistory_id: 218
 ---
 

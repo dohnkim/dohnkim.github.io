@@ -1,11 +1,12 @@
 ---
 title: "NetCDF 설치하기"
+description: "수치모형의 입출력에 가장 많이 쓰이는 NetCDF 라이브러리 설치법. 컴파일러별 환경변수 설정과 configure·make 절차를 정리했습니다."
+summary: "수치모형의 입출력에 가장 많이 쓰이는 NetCDF 라이브러리 설치법. 컴파일러별 환경변수 설정과 configure·make 절차를 정리했습니다."
 author: 김동훈
 date: 2010-03-11T10:05:34+09:00
 tags: [NetCDF, 개발환경, 수치모델]
 slug: "NetCDF-설치하기"
 aliases: ["/37/", "/entry/NetCDF-설치하기/"]
-draft: true
 tistory_id: 37
 ---
 

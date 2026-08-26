@@ -1,11 +1,12 @@
 ---
 title: "World Atlas"
+description: "대양별 해저지형 그림 모음. 원본 이미지 링크는 소실되었습니다."
+summary: "대양별 해저지형 그림 모음. 원본 이미지 링크는 소실되었습니다."
 author: 김동훈
 date: 2006-04-17T23:20:45+09:00
 tags: [자료분석, 지형자료]
 slug: "World-Atlas"
 aliases: ["/43/", "/entry/World-Atlas/"]
-draft: true
 tistory_id: 43
 ---
 

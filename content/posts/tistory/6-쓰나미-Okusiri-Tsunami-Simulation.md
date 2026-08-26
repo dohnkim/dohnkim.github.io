@@ -1,11 +1,12 @@
 ---
 title: "쓰나미: Okusiri Tsunami Simulation"
+description: "일본 오쿠시리 쓰나미 모의 결과. 그림 파일은 소실되고 시뮬레이션 영상만 남았습니다."
+summary: "일본 오쿠시리 쓰나미 모의 결과. 그림 파일은 소실되고 시뮬레이션 영상만 남았습니다."
 author: 김동훈
 date: 2006-03-15T14:18:28+09:00
 tags: [기상해양, 시각화, 쓰나미]
 slug: "쓰나미-Okusiri-Tsunami-Simulation"
 aliases: ["/6/", "/entry/쓰나미-Okusiri-Tsunami-Simulation/"]
-draft: true
 tistory_id: 6
 ---
 

@@ -1,11 +1,12 @@
 ---
 title: "Steps to install tmux"
+description: "tmux 설치 절차. libevent와 ncurses부터 Cygwin과 Linux 각각의 경우로 나누어 정리했습니다."
+summary: "tmux 설치 절차. libevent와 ncurses부터 Cygwin과 Linux 각각의 경우로 나누어 정리했습니다."
 author: 김동훈
 date: 2014-01-05T15:05:00+09:00
 tags: [프로그래밍]
 slug: "Steps-to-install-tmux"
 aliases: ["/276/", "/entry/Steps-to-install-tmux/"]
-draft: true
 tistory_id: 276
 ---
 

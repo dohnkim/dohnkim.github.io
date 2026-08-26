@@ -1,11 +1,12 @@
 ---
 title: "udunits"
+description: "udunits 1.11.6을 Digital Unix에 포팅해 설치하는 절차."
+summary: "udunits 1.11.6을 Digital Unix에 포팅해 설치하는 절차."
 author: 김동훈
 date: 2006-04-17T23:07:48+09:00
 tags: [개발환경, 수치모델]
 slug: "udunits"
 aliases: ["/36/", "/entry/udunits/"]
-draft: true
 tistory_id: 36
 ---
 

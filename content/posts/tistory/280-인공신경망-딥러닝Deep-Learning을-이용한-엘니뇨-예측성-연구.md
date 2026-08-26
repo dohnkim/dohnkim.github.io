@@ -1,11 +1,12 @@
 ---
 title: "인공신경망 딥러닝(Deep Learning)을 이용한 엘니뇨 예측성 연구"
+description: "2017년 한국해양학회 춘계학술대회 발표 초록. GRU 순환신경망으로 Nino 3.4 해역의 해수면온도를 예측해 본 선행연구입니다."
+summary: "2017년 한국해양학회 춘계학술대회 발표 초록. GRU 순환신경망으로 Nino 3.4 해역의 해수면온도를 예측해 본 선행연구입니다."
 author: 김동훈
 date: 2017-05-07T23:09:09+09:00
 tags: [딥러닝]
 slug: "인공신경망-딥러닝Deep-Learning을-이용한-엘니뇨-예측성-연구"
 aliases: ["/280/", "/entry/인공신경망-딥러닝Deep-Learning을-이용한-엘니뇨-예측성-연구/"]
-draft: true
 tistory_id: 280
 ---
 

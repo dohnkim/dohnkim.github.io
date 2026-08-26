@@ -1,11 +1,12 @@
 ---
 title: "WRF ARW v3.1 설치기"
+description: "WRF ARW v3.1 설치기. 소스 내려받기부터 configure와 compile, 전처리 시스템 WPS 설치까지 따라 할 수 있게 정리했습니다."
+summary: "WRF ARW v3.1 설치기. 소스 내려받기부터 configure와 compile, 전처리 시스템 WPS 설치까지 따라 할 수 있게 정리했습니다."
 author: 김동훈
 date: 2009-09-22T11:00:59+09:00
 tags: [대기모델, 수치모델]
 slug: "WRF-ARW-v31-설치기"
 aliases: ["/254/", "/entry/WRF-ARW-v31-설치기/"]
-draft: true
 tistory_id: 254
 ---
 

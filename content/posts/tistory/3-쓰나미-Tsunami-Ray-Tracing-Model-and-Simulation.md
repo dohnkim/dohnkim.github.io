@@ -1,11 +1,12 @@
 ---
 title: "쓰나미: Tsunami Ray-Tracing Model and Simulation"
+description: "Ray-Tracing 모형으로 과거 쓰나미를 재현한 석사 시절 작업. 모형 실행 절차와 입력 변수 설정을 정리했습니다."
+summary: "Ray-Tracing 모형으로 과거 쓰나미를 재현한 석사 시절 작업. 모형 실행 절차와 입력 변수 설정을 정리했습니다."
 author: 김동훈
 date: 2006-03-14T11:19:09+09:00
 tags: [기상해양, 쓰나미]
 slug: "쓰나미-Tsunami-Ray-Tracing-Model-and-Simulation"
 aliases: ["/3/", "/entry/쓰나미-Tsunami-Ray-Tracing-Model-and-Simulation/"]
-draft: true
 tistory_id: 3
 ---
 

@@ -1,11 +1,12 @@
 ---
 title: "CCSM3의 CAM3 대기 모형이 만들어 내는 변수들"
+description: "CCSM3의 CAM3 대기모형이 출력하는 변수 전체를 netcdf 헤더 그대로 옮긴 참고표."
+summary: "CCSM3의 CAM3 대기모형이 출력하는 변수 전체를 netcdf 헤더 그대로 옮긴 참고표."
 author: 김동훈
 date: 2006-04-17T21:41:09+09:00
 tags: [대기모델, 수치모델, 접합모델]
 slug: "CCSM3의-CAM3-대기-모형이-만들어-내는-변수들"
 aliases: ["/16/", "/entry/CCSM3의-CAM3-대기-모형이-만들어-내는-변수들/"]
-draft: true
 tistory_id: 16
 ---
 

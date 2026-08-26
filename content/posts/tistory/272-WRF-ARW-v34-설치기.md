@@ -1,11 +1,12 @@
 ---
 title: "WRF ARW v3.4 설치기"
+description: "WRF ARW v3.4 설치기. v3.1 설치기의 개정판으로, intel 컴파일러 기준으로 다시 정리했습니다."
+summary: "WRF ARW v3.4 설치기. v3.1 설치기의 개정판으로, intel 컴파일러 기준으로 다시 정리했습니다."
 author: 김동훈
 date: 2012-06-12T20:46:16+09:00
 tags: [대기모델, 수치모델]
 slug: "WRF-ARW-v34-설치기"
 aliases: ["/272/", "/entry/WRF-ARW-v34-설치기/"]
-draft: true
 tistory_id: 272
 ---
 

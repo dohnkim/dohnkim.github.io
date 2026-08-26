@@ -1,11 +1,12 @@
 ---
 title: "Sea Level Change due to Global Warming in the Northwestern Pacific"
+description: "1999년 박사학위 논문. 지구온난화에 따른 북서태평양 해수면 변화를 한반도 주변까지 상세화해 예측했고, 결과는 일본기상학회지에 실렸습니다."
+summary: "1999년 박사학위 논문. 지구온난화에 따른 북서태평양 해수면 변화를 한반도 주변까지 상세화해 예측했고, 결과는 일본기상학회지에 실렸습니다."
 author: 김동훈
 date: 2006-03-15T21:08:33+09:00
 tags: [기후변화, 접합모델]
 slug: "Sea-Level-Change-due-to-Global-Warming-in-the-Northwestern-Pacific"
 aliases: ["/13/", "/entry/Sea-Level-Change-due-to-Global-Warming-in-the-Northwestern-Pacific/"]
-draft: true
 tistory_id: 13
 ---
 

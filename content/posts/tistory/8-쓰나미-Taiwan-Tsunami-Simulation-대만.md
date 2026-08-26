@@ -1,11 +1,12 @@
 ---
 title: "쓰나미: Taiwan Tsunami Simulation (대만)"
+description: "대만 쓰나미 모의 영상. 유학 시절 동기가 만든 것을 옮겨 두었습니다."
+summary: "대만 쓰나미 모의 영상. 유학 시절 동기가 만든 것을 옮겨 두었습니다."
 author: 김동훈
 date: 2006-03-15T14:47:13+09:00
 tags: [기상해양, 시각화, 쓰나미]
 slug: "쓰나미-Taiwan-Tsunami-Simulation-대만"
 aliases: ["/8/", "/entry/쓰나미-Taiwan-Tsunami-Simulation-대만/"]
-draft: true
 tistory_id: 8
 ---
 

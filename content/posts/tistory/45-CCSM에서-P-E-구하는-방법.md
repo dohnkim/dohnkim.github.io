@@ -1,11 +1,12 @@
 ---
 title: "CCSM에서 P-E 구하는 방법"
+description: "CCSM 대기모형 결과에서 증발량(QFLX)과 강수량(PRECC, PRECL)으로 P-E를 구하는 식."
+summary: "CCSM 대기모형 결과에서 증발량(QFLX)과 강수량(PRECC, PRECL)으로 P-E를 구하는 식."
 author: 김동훈
 date: 2006-04-17T23:36:44+09:00
 tags: [자료분석, 접합모델]
 slug: "CCSM에서-P-E-구하는-방법"
 aliases: ["/45/", "/entry/CCSM에서-P-E-구하는-방법/"]
-draft: true
 tistory_id: 45
 ---
 

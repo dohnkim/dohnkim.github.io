@@ -1,11 +1,12 @@
 ---
 title: "쓰나미: Chungbu Tsunami Simulation"
+description: "Chungbu 쓰나미 모의 결과. GMT로 그린 그림은 당시 서버와 함께 사라졌고 시뮬레이션 영상만 남았습니다."
+summary: "Chungbu 쓰나미 모의 결과. GMT로 그린 그림은 당시 서버와 함께 사라졌고 시뮬레이션 영상만 남았습니다."
 author: 김동훈
 date: 2006-03-15T14:03:44+09:00
 tags: [기상해양, 시각화, 쓰나미]
 slug: "쓰나미-Chungbu-Tsunami-Simulation"
 aliases: ["/4/", "/entry/쓰나미-Chungbu-Tsunami-Simulation/"]
-draft: true
 tistory_id: 4
 ---
 

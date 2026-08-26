@@ -1,11 +1,12 @@
 ---
 title: "ROMS 설치기 (version: 3.5)"
+description: "ROMS 3.5 설치기. Subversion으로 소스를 받아 가장 기본적인 upwelling 실험을 돌리기까지."
+summary: "ROMS 3.5 설치기. Subversion으로 소스를 받아 가장 기본적인 upwelling 실험을 돌리기까지."
 author: 김동훈
 date: 2012-03-16T13:22:01+09:00
 tags: [수치모델, 해양모델]
 slug: "ROMS-설치기-version-35"
 aliases: ["/268/", "/entry/ROMS-설치기-version-35/"]
-draft: true
 tistory_id: 268
 ---
 

@@ -1,11 +1,12 @@
 ---
 title: "MOM4: mom4p1_pubrel_28dec2007 버전의 ebm case 실험 방법"
+description: "mom4p1_pubrel_28dec2007 버전의 ebm case를 Cray XD1 리눅스 서버에서 컴파일하고 실행하는 절차."
+summary: "mom4p1_pubrel_28dec2007 버전의 ebm case를 Cray XD1 리눅스 서버에서 컴파일하고 실행하는 절차."
 author: 김동훈
 date: 2008-03-05T13:53:49+09:00
 tags: [수치모델, 해양모델]
 slug: "MOM4-mom4p1pubrel28dec2007-버전의-ebm-case-실험-방법"
 aliases: ["/239/", "/entry/MOM4-mom4p1pubrel28dec2007-버전의-ebm-case-실험-방법/"]
-draft: true
 tistory_id: 239
 ---
 

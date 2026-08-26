@@ -1,11 +1,12 @@
 ---
 title: "GFDL MOM3"
+description: "GFDL MOM3를 설치하고 전지구 실험을 구성하는 절차."
+summary: "GFDL MOM3를 설치하고 전지구 실험을 구성하는 절차."
 author: 김동훈
 date: 2006-04-17T22:30:38+09:00
 tags: [수치모델, 해양모델]
 slug: "GFDL-MOM3"
 aliases: ["/27/", "/entry/GFDL-MOM3/"]
-draft: true
 tistory_id: 27
 ---
 

@@ -1,11 +1,12 @@
 ---
 title: "GFDL MOM2"
+description: "GFDL MOM2를 설치하고 전지구 실험을 구성하는 절차. 격자 생성부터 실행까지."
+summary: "GFDL MOM2를 설치하고 전지구 실험을 구성하는 절차. 격자 생성부터 실행까지."
 author: 김동훈
 date: 2006-04-17T22:38:33+09:00
 tags: [수치모델, 해양모델]
 slug: "GFDL-MOM2"
 aliases: ["/28/", "/entry/GFDL-MOM2/"]
-draft: true
 tistory_id: 28
 ---
 

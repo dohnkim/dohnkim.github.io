@@ -1,11 +1,12 @@
 ---
 title: "기후공학 (Climate engineering)"
+description: "기후공학(지구공학)이 무엇이고, 왜 아직 정의조차 합의되지 않았는지."
+summary: "기후공학(지구공학)이 무엇이고, 왜 아직 정의조차 합의되지 않았는지."
 author: 김동훈
 date: 2011-04-26T10:24:09+09:00
 tags: [기상해양]
 slug: "기후공학-Climate-engineering"
 aliases: ["/266/", "/entry/기후공학-Climate-engineering/"]
-draft: true
 tistory_id: 266
 ---
 

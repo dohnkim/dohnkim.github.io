@@ -1,11 +1,12 @@
 ---
 title: "Ferret 사용법"
+description: "해양수치모델러를 위한 Ferret 사용법. tripolar 격자를 그리는 법 등 실제로 필요한 것들만."
+summary: "해양수치모델러를 위한 Ferret 사용법. tripolar 격자를 그리는 법 등 실제로 필요한 것들만."
 author: 김동훈
 date: 2012-04-29T11:18:07+09:00
 tags: [시각화]
 slug: "Ferret-사용법"
 aliases: ["/270/", "/entry/Ferret-사용법/"]
-draft: true
 tistory_id: 270
 ---
 

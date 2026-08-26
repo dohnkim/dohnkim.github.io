@@ -1,11 +1,12 @@
 ---
 title: "파랑: Wave Simulation - 울산항 방파제"
+description: "석사 시절에 울산항 방파제를 대상으로 돌린 파랑 시뮬레이션. 남은 것은 애니메이션 세 편과 당시 쓰던 파랑 모델 목록뿐입니다."
+summary: "석사 시절에 울산항 방파제를 대상으로 돌린 파랑 시뮬레이션. 남은 것은 애니메이션 세 편과 당시 쓰던 파랑 모델 목록뿐입니다."
 author: 김동훈
 date: 2006-03-13T17:59:06+09:00
 tags: [기상해양, 시각화, 파랑]
 slug: "파랑-Wave-Simulation-울산항-방파제"
 aliases: ["/2/", "/entry/파랑-Wave-Simulation-울산항-방파제/"]
-draft: true
 tistory_id: 2
 ---
 

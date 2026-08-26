@@ -1,11 +1,12 @@
 ---
 title: "쓰나미: Puka Tsunami Simulation"
+description: "Puka 쓰나미 모의 결과. 그림 파일은 소실되고 시뮬레이션 영상만 남았습니다."
+summary: "Puka 쓰나미 모의 결과. 그림 파일은 소실되고 시뮬레이션 영상만 남았습니다."
 author: 김동훈
 date: 2006-03-15T14:33:13+09:00
 tags: [기상해양, 시각화, 쓰나미]
 slug: "쓰나미-Puka-Tsunami-Simulation"
 aliases: ["/7/", "/entry/쓰나미-Puka-Tsunami-Simulation/"]
-draft: true
 tistory_id: 7
 ---
 

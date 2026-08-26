@@ -32,6 +32,10 @@ def main() -> int:
         d = re.search(r"^date: (\d{4})-(\d{2})", src, re.M)
         perma[pid] = f"/{d.group(1)}/{d.group(2)}/{slug}/"
 
+    drafts = {pid for pid, f in ((int(re.search(r"^tistory_id: (\d+)$", pathlib.Path(x).read_text(encoding="utf-8"), re.M).group(1)), x)
+                                 for x in glob.glob("content/posts/tistory/*.md"))
+              if "draft: true" in pathlib.Path(f).read_text(encoding="utf-8")}
+
     changed, kept_external = 0, []
     for d in a.dirs:
         for f in sorted(glob.glob(f"{d}/*.md")):
@@ -41,7 +45,9 @@ def main() -> int:
             def sub(m):
                 nonlocal changed
                 pid = int(m.group(1))
-                if pid in keep and pid in perma:
+                # 공개 글이 초안을 가리키면 공개 사이트에서 404 가 된다.
+                # 대상이 아직 초안이면 원문 주소를 그대로 둔다.
+                if pid in keep and pid in perma and pid not in drafts:
                     changed += 1
                     return perma[pid]
                 kept_external.append((f.split("/")[-1], pid,

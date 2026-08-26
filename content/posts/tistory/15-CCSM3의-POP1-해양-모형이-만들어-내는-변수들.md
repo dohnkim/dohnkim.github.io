@@ -1,11 +1,12 @@
 ---
 title: "CCSM3의 POP1 해양 모형이 만들어 내는 변수들"
+description: "CCSM3의 POP1 해양모형이 출력하는 변수 전체를 netcdf 헤더 그대로 옮긴 참고표. 변수명·단위·차원을 찾아볼 때 씁니다."
+summary: "CCSM3의 POP1 해양모형이 출력하는 변수 전체를 netcdf 헤더 그대로 옮긴 참고표. 변수명·단위·차원을 찾아볼 때 씁니다."
 author: 김동훈
 date: 2006-04-17T21:36:51+09:00
 tags: [수치모델, 접합모델, 해양모델]
 slug: "CCSM3의-POP1-해양-모형이-만들어-내는-변수들"
 aliases: ["/15/", "/entry/CCSM3의-POP1-해양-모형이-만들어-내는-변수들/"]
-draft: true
 tistory_id: 15
 ---
 

@@ -1,11 +1,12 @@
 ---
 title: "Verification method"
+description: "예측 성능을 검증할 때 쓰는 지표들. MERR, RMSE 등의 정의와 수식."
+summary: "예측 성능을 검증할 때 쓰는 지표들. MERR, RMSE 등의 정의와 수식."
 author: 김동훈
 date: 2007-12-13T19:54:35+09:00
 tags: [자료분석]
 slug: "Verification-method"
 aliases: ["/237/", "/entry/Verification-method/"]
-draft: true
 tistory_id: 237
 ---
 

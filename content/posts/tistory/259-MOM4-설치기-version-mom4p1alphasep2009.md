@@ -1,11 +1,12 @@
 ---
 title: "MOM4 설치기 (version: mom4p1_alpha_sep2009)"
+description: "MOM4 알파판 mom4p1_alpha_sep2009 설치기. om3_core 실험을 예로 컴파일과 실행을 설명합니다."
+summary: "MOM4 알파판 mom4p1_alpha_sep2009 설치기. om3_core 실험을 예로 컴파일과 실행을 설명합니다."
 author: 김동훈
 date: 2009-11-04T21:04:33+09:00
 tags: [수치모델, 해양모델, 해양순환]
 slug: "MOM4-설치기-version-mom4p1alphasep2009"
 aliases: ["/259/", "/entry/MOM4-설치기-version-mom4p1alphasep2009/"]
-draft: true
 tistory_id: 259
 ---
 
@@ -109,7 +110,7 @@ cd mom4p1_alpha_sep2009/exp
  % tar xvzf ...(path).../om3_core3.input.tar.gz
  ```
  이제 실행을 하면 되는데, MPI실행방법에 대해 잘 모를 경우는   
- "[클러스터 시스템에서의 MPI 설정 방법](/2009/09/클러스터-시스템에서의-MPI-설정-방법/)"을 참조하세요.  
+ "[클러스터 시스템에서의 MPI 설정 방법](https://www.dhkim.info/256)"을 참조하세요.  
  ```bash
  % mpdboot -n 4 -f ~/mpd.hosts
  % ./mom4p1_coupled_run.csh >& coupled_run.msg

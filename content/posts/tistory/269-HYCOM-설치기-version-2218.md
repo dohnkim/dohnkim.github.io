@@ -1,11 +1,12 @@
 ---
 title: "HYCOM 설치기 (version: 2.2.18)"
+description: "HYCOM 2.2.18 설치기. 북대서양 2도 해상도 ATLb 실험을 예로 컴파일과 실행을 설명합니다."
+summary: "HYCOM 2.2.18 설치기. 북대서양 2도 해상도 ATLb 실험을 예로 컴파일과 실행을 설명합니다."
 author: 김동훈
 date: 2012-03-16T18:17:27+09:00
 tags: [수치모델, 해양모델]
 slug: "HYCOM-설치기-version-2218"
 aliases: ["/269/", "/entry/HYCOM-설치기-version-2218/"]
-draft: true
 tistory_id: 269
 ---
 
