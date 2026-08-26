@@ -12,7 +12,7 @@ aliases: ["/N3nino/"]
 
 
 
-<p style="text-align:right">작성 : 김동훈 (<a href="http://blog.dhkim.info">http://blog.dhkim.info</a>, 인하대학교)<br/>2019년 6월 12일</p>
+<p style="text-align:right">작성 : 김동훈 (<a href="https://dhkim.info">https://dhkim.info</a>, 인하대학교)<br/>2019년 6월 12일</p>
 
 # 소 개
 

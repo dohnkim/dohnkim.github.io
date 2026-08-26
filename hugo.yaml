@@ -1,4 +1,6 @@
-baseURL: "https://blog.dhkim.info/"
+# 2026-08-26: 정식 주소를 apex 로 옮겼다. www 는 GitHub 이 apex 로 301 하고,
+# blog.dhkim.info 는 Cloudflare Redirect Rule 이 경로를 보존하며 여기로 넘긴다.
+baseURL: "https://dhkim.info/"
 title: "NWP & NNN"
 theme: "blowfish"
 

@@ -12,7 +12,7 @@ aliases: ["/ROMS_Tutor/"]
 
 
 
-<p style="text-align:right">작성 : 김동훈 (<a href="http://www.dhkim.info">http://www.dhkim.info</a>, 인하대학교)<br/> & 문일주 (제주대학교)<br/>2019년 7월 25일</p>
+<p style="text-align:right">작성 : 김동훈 (<a href="https://dhkim.info">https://dhkim.info</a>, 인하대학교)<br/> & 문일주 (제주대학교)<br/>2019년 7월 25일</p>
 
 # 소 개
 
@@ -191,7 +191,7 @@ ls -l romsM
 
 ## 3-1. pyroms 및 jupyter 설치하기
 
-pyroms는 설치하기가 쉽지않은 모듈이지만, 성공적으로 설치할 경우 편리성이 매우 높은 도구입니다.<br/>설치과정 대한 자세한 설명은 지면이 길어지므로 **[pyroms 설치하기](http://blog.dhkim.info/pyroms/)** 를 참고하여 설치하시기 바랍니다.
+pyroms는 설치하기가 쉽지않은 모듈이지만, 성공적으로 설치할 경우 편리성이 매우 높은 도구입니다.<br/>설치과정 대한 자세한 설명은 지면이 길어지므로 **[pyroms 설치하기](/2019/07/pyroms/)** 를 참고하여 설치하시기 바랍니다.
 
 pyroms을 사용하여 격자 및 입력자료를 만드는 과정은 복잡하고 이해하기 힘들기 때문에 설명을 쉽게 하기 위하여 jupyter notebook 또는 jupyter lab을 사용하도록 하였습니다. Jupyter와 관련된 설치 및 사용법은 여기의 설명 범위에서 벗어나므로 인터넷 검색을 통하면 설치 및 사용법 익히시기 바랍니다. 또한, anaconda를 설치하였다면 jupyter가 이미 설치되어 있어서 바로 사용할 수 있습니다.
 

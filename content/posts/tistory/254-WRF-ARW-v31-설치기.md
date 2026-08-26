@@ -10,7 +10,7 @@ aliases: ["/254/", "/entry/WRF-ARW-v31-설치기/"]
 tistory_id: 254
 ---
 
-***참고1 : [WRF v4로 태풍 솔릭(Soulik) 모의해 보기](http://blog.dhkim.info/WRF_Tutor/)***
+***참고1 : [WRF v4로 태풍 솔릭(Soulik) 모의해 보기](/2019/04/WRF_Tutor/)***
 
 ***참고2 : WRF v3.4 설치기는*** [***/2012/06/WRF-ARW-v34-설치기/***](/2012/06/WRF-ARW-v34-설치기/) ***를 보세요.***
 

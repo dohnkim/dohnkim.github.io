@@ -110,7 +110,7 @@ cd mom4p1_alpha_sep2009/exp
  % tar xvzf ...(path).../om3_core3.input.tar.gz
  ```
  이제 실행을 하면 되는데, MPI실행방법에 대해 잘 모를 경우는   
- "[클러스터 시스템에서의 MPI 설정 방법](https://www.dhkim.info/256)"을 참조하세요.  
+ "[클러스터 시스템에서의 MPI 설정 방법](https://dhkim.tistory.com/256)"을 참조하세요.  
  ```bash
  % mpdboot -n 4 -f ~/mpd.hosts
  % ./mom4p1_coupled_run.csh >& coupled_run.msg

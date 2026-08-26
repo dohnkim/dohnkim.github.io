@@ -12,7 +12,7 @@ aliases: ["/pyroms/"]
 
 
 
-<p style="text-align:right">작성 : 김동훈 (<a href="http://www.dhkim.info">http://www.dhkim.info</a>, 인하대학교)<br/> & 문일주 (제주대학교)<br/>2019년 7월 24일</p>
+<p style="text-align:right">작성 : 김동훈 (<a href="https://dhkim.info">https://dhkim.info</a>, 인하대학교)<br/> & 문일주 (제주대학교)<br/>2019년 7월 24일</p>
 
 ROMS의 영역 격자를 만드는 방법은 모델의 역사 만큼이나 다양하게 존재합니다.<br/>대표적으로 다음과 같은 것들이 있으니 참고하세요.
 

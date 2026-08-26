@@ -29,7 +29,7 @@ aliases: ["/notice/69/", "/notice/70/", "/notice/71/"]
 대기대순환모형과 해양순환모형, 그리고 둘을 붙인 접합모형을 개발하고 운용해 왔고,
 최근에는 그렇게 쌓인 자료를 인공신경망에 학습시켜 예측에 써 보고 있습니다.
 
-이 블로그의 전신은 2006년 3월에 시작한 [블로그](https://www.dhkim.info)입니다.
+이 블로그의 전신은 2006년 3월에 시작한 [블로그](https://dhkim.tistory.com)입니다.
 그 전에는 별도의 홈페이지가 있었습니다. 오래된 글의 첨부파일 링크는
 당시 자체 운영하던 서버가 사라져 대부분 열리지 않습니다.
 
@@ -112,6 +112,6 @@ WRF·ROMS 튜토리얼과 pyroms 설치 문서는 문일주(제주대학교)와 
 
 ## 연락
 
-- 홈페이지 — [www.dhkim.info](https://www.dhkim.info)
+- 홈페이지 — [dhkim.info](https://dhkim.info)
 - GitHub — [@dohnkim](https://github.com/dohnkim)
 - GitLab — [@dohnkim](https://gitlab.com/dohnkim)
