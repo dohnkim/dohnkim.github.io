@@ -1,0 +1,48 @@
+{{/*
+  /posts/ 전용 목록 — 제목만 나열한다.
+
+  테마의 _default/list.html 은 카드에 날짜·읽는 시간·태그·요약을 함께 얹는다.
+  글이 64편이 되면서 훑어보기가 어려워, 이 섹션만 제목 목록으로 바꾼다.
+  태그 페이지(term.html)와 홈의 "최근 글" 은 테마 기본을 그대로 쓴다.
+
+  머리말·본문 영역은 테마의 list.html 에서 그대로 가져왔다. 클래스도 손대지 않았다 —
+  Blowfish 의 Tailwind 는 미리 컴파일돼 있어서 테마가 쓰지 않는 유틸리티는 번들에 없다.
+  목록 자체의 모양은 assets/css/custom.css 의 #post-index 규칙이 담당한다.
+
+  쪽 나누기를 하지 않는다. 제목만 있는 목록은 한 화면에 다 두는 편이 쓸모 있다.
+*/}}
+{{ define "main" }}
+  {{ .Scratch.Set "scope" "list" }}
+
+  <header>
+    <h1 class="mt-5 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+      {{ .Title | emojify }}
+    </h1>
+  </header>
+
+  <section class="mt-0 prose flex max-w-full flex-col dark:prose-invert mb-10">
+    <div class="min-w-0 min-h-0 max-w-prose w-full">
+      {{ .Content }}
+    </div>
+  </section>
+
+  {{ $pages := .RegularPagesRecursive }}
+  <section id="post-index">
+    <p class="post-index__total">모두 {{ len $pages }}편</p>
+    {{ range $pages.GroupByDate "2006" }}
+      <h2 class="post-index__year">
+        {{ .Key }}<span class="post-index__count">{{ len .Pages }}</span>
+      </h2>
+      <ul class="post-index__list">
+        {{ range .Pages }}
+          <li>
+            <a href="{{ .RelPermalink }}">{{ .Title | emojify }}</a>
+            {{ if and .Draft site.Params.article.showDraftLabel }}
+              {{ partial "badge.html" (i18n "article.draft" | emojify) }}
+            {{ end }}
+          </li>
+        {{ end }}
+      </ul>
+    {{ end }}
+  </section>
+{{ end }}

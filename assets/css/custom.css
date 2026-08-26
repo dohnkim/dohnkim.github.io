@@ -1109,3 +1109,58 @@ img.logo {
 .dark .tistory-hint__lead { color: rgb(var(--color-neutral-100)); }
 .dark .tistory-hint__body { color: rgb(var(--color-neutral-300)); }
 .dark .tistory-hint__cta  { color: rgb(var(--color-primary-300)); }
+
+/* -- /posts/ 의 제목 목록 ----------------------------------------------
+   테마가 쓰지 않는 Tailwind 유틸리티는 컴파일된 번들에 없으므로 직접 쓴다. */
+#post-index { margin-top: -1rem; }
+
+.post-index__total {
+  margin: 0 0 2rem;
+  font-size: 0.9rem;
+  color: rgb(var(--color-neutral-500));
+}
+
+.post-index__year {
+  margin: 2.25rem 0 0.75rem;
+  padding-bottom: 0.4rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  border-bottom: 2px solid rgba(var(--color-primary-400), 0.55);
+  color: rgb(var(--color-neutral-800));
+}
+
+.post-index__count {
+  margin-inline-start: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgb(var(--color-neutral-500));
+}
+
+.post-index__list { list-style: none; margin: 0; padding: 0; }
+
+.post-index__list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.42rem 0;
+  border-bottom: 1px solid rgba(var(--color-neutral-200), 0.7);
+}
+
+.post-index__list li:last-child { border-bottom: 0; }
+
+.post-index__list a {
+  color: rgb(var(--color-neutral-800));
+  text-decoration: none;
+  word-break: keep-all;
+}
+
+.post-index__list a:hover {
+  color: rgb(var(--color-primary-600));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dark .post-index__year { color: rgb(var(--color-neutral-100)); }
+.dark .post-index__list li { border-bottom-color: rgba(var(--color-neutral-700), 0.7); }
+.dark .post-index__list a { color: rgb(var(--color-neutral-200)); }
+.dark .post-index__list a:hover { color: rgb(var(--color-primary-400)); }
