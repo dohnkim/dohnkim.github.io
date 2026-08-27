@@ -203,7 +203,7 @@ make && make install
 export NETCDF_classic=1
 ```
 
-**참고**) netCDF v4.x에서는 HDF5와 연동한 빠른 압축기능 및 group 기능 등을 지원합니다. 이를 위해서는 netCDF 설치에 앞서서 HDF5 라이브러리와 Zlib 또는 SZlib 의 설치가 필요합니다. 이에 대한 상세한 설치 방법은 [NetCDF V4 설치하기](/NetCDF4/) 를 참조하세요. 
+**참고**) netCDF v4.x에서는 HDF5와 연동한 빠른 압축기능 및 group 기능 등을 지원합니다. 이를 위해서는 netCDF 설치에 앞서서 HDF5 라이브러리와 Zlib 또는 SZlib 의 설치가 필요합니다. 이에 대한 상세한 설치 방법은 [NetCDF V4 설치하기](/2019/04/NetCDF4/) 를 참조하세요. 
 이러한 기능을 사용하지 않고 간단하게 설치하여 사용하고자 한다면 위와 같이  "—disable-netcdf-4" 옵션을 사용하여 컴파일 하고, WRF가 이를 알 수 있도록 "NETCDF_classic" 환경변수를 1로 설정합니다.. 
 
 Configure를 사용하여 모델을 구성합니다.
