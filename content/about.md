@@ -73,8 +73,9 @@ aliases: ["/notice/69/", "/notice/70/", "/notice/71/"]
   *대기(Atmosphere)*, **35**(2), 263–276.
   [doi:10.14191/Atmos.2025.35.2.263](https://doi.org/10.14191/Atmos.2025.35.2.263)
 - **김동훈**, 문일주, 2025: 대기 및 해양 예측을 위한 인공신경망 학습의 새로운 패러다임 —
-  물리정보 신경망과 연산자 학습. *Ocean and Polar Research.*
+  물리정보 신경망과 연산자 학습. *Ocean and Polar Research*, **47**, 1–15.
   [doi:10.4217/OPR.2025001](https://doi.org/10.4217/OPR.2025001)
+  — [전문 읽기](/2025/03/PINNs_OperatorLearning/)
 - **Kim, D.-H.**, I.-J. Moon, C. Lim, and S.-B. Woo, 2024: Improved prediction of extreme ENSO
   events using an artificial neural network with weighted loss functions.
   *Frontiers in Marine Science*, **10**, 1309609.

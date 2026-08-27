@@ -1,0 +1,8 @@
+{
+  "EQ1": "\\text{Loss} = \\text{Data loss} + \\text{PDE loss}",
+  "EQ2": "\\min \\frac{1}{N}\\sum_{i}^{N}(u_{NN}(x_i;\\theta) - u_{true}(x_i))^{2}",
+  "EQ3": "m\\frac{d^{2}u}{dx^{2}} + \\mu\\frac{du}{dx} + ku = 0",
+  "EQ4": "\\min \\frac{1}{N}\\sum_{i}^{N}(u_{NN}(x_i;\\theta) - u_{true}(x_i))^{2} + \\frac{1}{M}\\sum_{j}^{M}\\left(\\left[m\\frac{d^{2}}{dx^{2}} + \\mu\\frac{d}{dx} + k\\right]u_{NN}(x_j;\\theta)\\right)^{2}",
+  "EQT1": "m",
+  "EQT2": "k"
+}

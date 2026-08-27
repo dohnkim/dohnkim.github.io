@@ -1182,6 +1182,10 @@ img.logo {
 /* 넓은 표는 본문을 밀어내지 말고 자기 안에서 가로로 스크롤한다. */
 .paper-table__scroll { overflow-x: auto; }
 
+/* 긴 블록 수식도 마찬가지. \tag 를 붙이면 KaTeX 이 mtable 로 감싸는데, 그 폭이
+   좁은 화면을 넘어서면 문서 전체가 가로로 밀린다. */
+.article-content math[display="block"] { overflow-x: auto; overflow-y: hidden; }
+
 .paper-figure img { margin-inline: auto; }
 
 /* 표 아래 각주는 캡션보다 한 단계 작게. */
