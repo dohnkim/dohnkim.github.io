@@ -108,11 +108,17 @@ def main() -> int:
                              else "5. 이미지 참조 전부 해석됨")
 
     # 6. 내부 링크 -------------------------------------------------------
+    # /2019/12/AJP/ 같은 정식 주소뿐 아니라 /JuNo/ 처럼 짧은 별칭 형태도 본다.
+    # 처음에는 /YYYY/MM/ 로만 걸러서, 공개 글이 초안을 가리키던 /JuNo/ 를 놓쳤다.
     dead = []
     for f, src, _ in pages:
-        for m in re.finditer(r"\]\((/\d{4}/\d{2}/[^)]+/)\)", src):
-            if not (pub / urllib.parse.unquote(m.group(1)).lstrip("/") / "index.html").is_file():
-                dead.append(f"{f.name} -> {m.group(1)}")
+        for m in re.finditer(r"\]\((/[^)#?\s]*)\)", src):
+            u = urllib.parse.unquote(m.group(1))
+            if u.startswith(("/images/", "/fonts/", "/css/", "/js/")):
+                continue
+            if (pub / u.strip("/") / "index.html").is_file() or (pub / u.strip("/")).is_file():
+                continue
+            dead.append(f"{f.name} -> {m.group(1)}")
     (fail if dead else print)(f"6. 깨진 내부 링크: {dead[:5]}" if dead else "6. 내부 링크 전부 해석됨")
 
     # 7. 별칭이 실제로 리다이렉트를 내보내는가 -------------------------------

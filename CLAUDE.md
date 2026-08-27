@@ -48,11 +48,11 @@ Deployment: pushing to `master` runs `.github/workflows/hugo.yml`, which builds 
 
 **Math is server-side, and `$` is deliberately not a delimiter.** `layouts/_markup/render-passthrough.html` pipes passthrough spans through `transform.ToMath` with `output: mathml`, so pages ship rendered MathML with no runtime JS and no CDN (the old setup loaded MathJax v2 from the long-dead `cdn.mathjax.org`). Only `\(…\)`, `\[…\]` and `$$…$$` are configured as delimiters. `$…$` is intentionally excluded: `WRF_Tutor`, `pyroms`, `ROMS_Tutor` and `N3nino` contain 56 bare `$VAR` shell variables that would be swallowed as math. The only real math in the corpus is 9 spans in `content/posts/MMdata.md`. If you enable `$`, you will silently corrupt four tutorials.
 
-**Images are shared under `static/images/`, not page bundles.** Every reference is an absolute `/images/<Post>/file.png`. Page bundles were rejected because `content/posts/AJP.md` reuses four images belonging to `JuNo` (a different, unpublished post), which co-location would break. Absolute paths also survive permalink changes — the old Jekyll `../assets/images/…` relative scheme was tied to URL depth and broke whenever nesting changed.
+**Images are shared under `static/images/`, not page bundles.** Every reference is an absolute `/images/<Post>/file.png`. Page bundles were rejected because `content/posts/AJP.md` uses all four images in `static/images/JuNo/`, which belonged to a different post (`JuNo`, since deleted) — co-location would have broken that. **Do not delete `static/images/JuNo/` just because no post is named JuNo.** Absolute paths also survive permalink changes — the old Jekyll `../assets/images/…` relative scheme was tied to URL depth and broke whenever nesting changed.
 
 **URLs carry dates, with the old flat URLs preserved as aliases.** `permalinks.posts: /:year/:month/:slug/` gives `/2019/12/AJP/`. Each post carries `aliases: ["/AJP/"]` so the Jekyll-era URL still resolves via a generated meta-refresh page; GitHub Pages cannot issue server-side 301s. `disablePathToLower: true` keeps the mixed-case slugs (`RNN_Nino34`, `WRF_Tutor`) that the old site used — dropping it silently changes every URL and orphans the aliases.
 
-**Drafts are front matter, not a directory.** Jekyll kept byte-identical copies of every post in both `_drafts/` and `_posts/`; that duplication is gone. Unpublished work lives in `content/posts/` with `draft: true` (currently `JuNo`, `NetCDF4`, `Support_latex_in_github-pages`).
+**Drafts are front matter, not a directory.** Jekyll kept byte-identical copies of every post in both `_drafts/` and `_posts/`; that duplication is gone. Unpublished work lives in `content/posts/` with `draft: true`. **There are currently none** — every post in the repo is published.
 
 **Search is the theme's built-in Fuse.js index**, fed by `outputs.home: [HTML, RSS, JSON]` and `params.enableSearch`. There is no `/search/` page — Blowfish puts search behind the header icon and `Ctrl/⌘-K`. Deliberately not Pagefind: Pagefind indexes CJK better, but it would reintroduce an npm step into CI, and re-adding a package manager is exactly the failure mode this migration removed.
 
@@ -109,8 +109,7 @@ Build failures are not the risk here; silent content loss is. After touching mar
 - **Build drafts into a scratch dir, never `public/`**: `hugo -D --printPathWarnings -d work/verify/`.
   Grep that log for `duplicate target path` (two posts with the same title produce the same
   `/entry/` alias and Hugo silently keeps one) and for `math render failed`.
-- `content/posts/tistory/` should be 54 files, none of them drafts. The only remaining drafts in the
-  whole repo are the three Jekyll-era ones (`JuNo`, `NetCDF4`, `Support_latex_in_github-pages`).
+- `content/posts/tistory/` should be 54 files and there should be no drafts anywhere in `content/`.
 - Baselines after the import: **145 pages, 160 aliases, 120 image files, 0 unreferenced images**.
   The ten original posts still carry `<center>` 22, `<br>` 106, `<iframe>` 2, `<table>` 1,
   `<math>` 9, `class=chroma` 52 — check those against the originals only, not the whole tree, since
@@ -118,7 +117,7 @@ Build failures are not the risk here; silent content loss is. After touching mar
 - Compare each converted post's plain-text length against its backup HTML's; below ~0.97 means the
   parser ate something. This is the only check that catches silent body loss in the 190 posts of
   broken 2004-era markup.
-- `grep -rl livereload public` must be 0, and none of the three original drafts (`JuNo`, `NetCDF4`, `Support_latex_in_github-pages`) may have a page in `public/` — both mean a `hugo server -D` was running during the build.
+- `grep -rl livereload public` must be 0 — that means a `hugo server -D` was running during the build.
 - `--minify` strips attribute quotes, so verification patterns must tolerate both: `src="?/images/[^" >]*`, not `src="/images/…"`.
 
 Note `zsh` is the shell here and does not word-split unquoted variables, so `for x in $LIST` iterates once over the whole string. Use explicit literals or arrays in verification loops.
