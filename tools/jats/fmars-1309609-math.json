@@ -1,0 +1,14 @@
+{
+  "im1": "L(y,\\,f(x)) = |y - f(x)|",
+  "im2": "L(y,\\,f(x)) = (y - f(x))^{2}",
+  "im3": "L_{\\delta}(y,\\,f(x)) = 0.5(y - f(x))^{2}",
+  "im4": "|y - f(x)| \\le \\delta",
+  "im5": "\\delta(|y - f(x)| - 0.5\\delta),\\ \\text{otherwise}",
+  "im6": "L",
+  "im7": "y",
+  "im8": "f(x)",
+  "im9": "W(y)",
+  "M1": "L_{\\omega}(y,\\,f(x)) = L(y,\\,f(x)) \\times W(y)",
+  "M2": "W(y) = \\begin{cases} \\text{slope}\\times y, & \\text{for } y \\le \\dfrac{1}{\\text{slope}} \\\\ 1, & \\text{otherwise} \\end{cases}",
+  "M3": "W(y) = \\begin{cases} (\\text{slope}\\times y)^{2}, & \\text{for } y \\le \\dfrac{1}{\\text{slope}} \\\\ 1, & \\text{otherwise} \\end{cases}"
+}

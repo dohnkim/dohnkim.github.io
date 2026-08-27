@@ -1164,3 +1164,25 @@ img.logo {
 .dark .post-index__list li { border-bottom-color: rgba(var(--color-neutral-700), 0.7); }
 .dark .post-index__list a { color: rgb(var(--color-neutral-200)); }
 .dark .post-index__list a:hover { color: rgb(var(--color-primary-400)); }
+
+
+/* ------------------------------------------------------------------
+   논문 재수록 글 (tools/jats2md.py 로 JATS XML 에서 변환한 글)
+   그림과 표가 <figure> 원시 HTML 로 들어온다. 대부분은 Blowfish 의
+   prose 가 맡지만 아래 셋은 직접 잡아야 한다.
+   ------------------------------------------------------------------ */
+
+/* KaTeX 의 \begin{cases} 는 MathML 의 mtable 로 나오는데 Chromium 은 열을
+   가운데 정렬한다. MathML Core 에서 columnalign 속성이 CSS text-align 으로
+   대체됐기 때문에 이렇게 잡아야 조건식이 두 열로 정렬된다.
+   이 저장소에서 mtable 을 쓰는 글은 현재 이 글뿐이다. */
+.article-content mtd { text-align: left; }
+.article-content mtd + mtd { padding-left: 1.2em; }
+
+/* 넓은 표는 본문을 밀어내지 말고 자기 안에서 가로로 스크롤한다. */
+.paper-table__scroll { overflow-x: auto; }
+
+.paper-figure img { margin-inline: auto; }
+
+/* 표 아래 각주는 캡션보다 한 단계 작게. */
+.paper-table__foot { font-size: 0.9em; }

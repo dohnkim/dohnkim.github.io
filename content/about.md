@@ -79,6 +79,7 @@ aliases: ["/notice/69/", "/notice/70/", "/notice/71/"]
   events using an artificial neural network with weighted loss functions.
   *Frontiers in Marine Science*, **10**, 1309609.
   [doi:10.3389/fmars.2023.1309609](https://doi.org/10.3389/fmars.2023.1309609)
+  — [전문 읽기](/2024/02/ENSO_WeightedLoss/)
 - 신용탁, **김동훈**, 김현재, 임채욱, 우승범, 2022: 다변수 Bidirectional RNN을 이용한
   표층수온 결측 데이터 보간. *한국해안·해양공학회논문집*, **34**(4), 109–118.
 - 김현재, **김동훈**, 임채욱, 신용탁, 이상철, 최영진, 우승범, 2021: 해양 이상 자료 탐지를 위한
