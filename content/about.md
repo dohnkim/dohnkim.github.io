@@ -60,6 +60,37 @@ aliases: ["/notice/69/", "/notice/70/", "/notice/71/"]
 
 ## 논문
 
+- Jung, H., I.-J. Moon, **D.-H. Kim**, and J. Lee, 2025: Automated tropical cyclone intensity
+  estimation through integration of historical information and self-diagnosis using AI models.
+  *IEEE Transactions on Geoscience and Remote Sensing.*
+  [doi:10.1109/TGRS.2025.3632317](https://doi.org/10.1109/TGRS.2025.3632317)
+- Lee, J., I.-J. Moon, J. Im, **D.-H. Kim**, and H. Jung, 2025: Multi-task feature transfer
+  deep learning-based tropical cyclone center estimation (MFT–TC) using geostationary satellite
+  observations. *Weather and Climate Extremes*, 100796.
+- Latos, B., I.-J. Moon, **D.-H. Kim**, and D. Lee, 2025: Atlantic–Pacific winter warming as an
+  early indicator of major hurricane activity over the North Atlantic.
+  *Quarterly Journal of the Royal Meteorological Society.*
+  [doi:10.1002/qj.5048](https://doi.org/10.1002/qj.5048)
+- **김동훈**, 문일주, 조민수, 2025: 인공지능형 전지구 대기대순환 모형의 기술 개발 동향.
+  *대기(Atmosphere)*, **35**(2), 263–276.
+  [doi:10.14191/Atmos.2025.35.2.263](https://doi.org/10.14191/Atmos.2025.35.2.263)
+- **김동훈**, 문일주, 2025: 대기 및 해양 예측을 위한 인공신경망 학습의 새로운 패러다임 —
+  물리정보 신경망과 연산자 학습. *Ocean and Polar Research.*
+  [doi:10.4217/OPR.2025001](https://doi.org/10.4217/OPR.2025001)
+- **Kim, D.-H.**, I.-J. Moon, C. Lim, and S.-B. Woo, 2024: Improved prediction of extreme ENSO
+  events using an artificial neural network with weighted loss functions.
+  *Frontiers in Marine Science*, **10**, 1309609.
+  [doi:10.3389/fmars.2023.1309609](https://doi.org/10.3389/fmars.2023.1309609)
+- 신용탁, **김동훈**, 김현재, 임채욱, 우승범, 2022: 다변수 Bidirectional RNN을 이용한
+  표층수온 결측 데이터 보간. *한국해안·해양공학회논문집*, **34**(4), 109–118.
+- 김현재, **김동훈**, 임채욱, 신용탁, 이상철, 최영진, 우승범, 2021: 해양 이상 자료 탐지를 위한
+  오토인코더 활용 기법 최적화 연구. *한국해안·해양공학회논문집*, **33**(6), 265–274.
+- Lim, C., **D.-H. Kim**, S.-B. Woo, M. Joh, J. An, and I.-J. Moon, 2020: Performance comparisons
+  on parallel optimization of atmospheric and ocean numerical circulation models using KISTI
+  supercomputer Nurion system. *Applied Sciences*, **10**(8), 2883.
+  [doi:10.3390/app10082883](https://doi.org/10.3390/app10082883)
+- **김동훈**, 임채욱, 조민수, 안준언, 문일주, 우승범, 2020: KISTI 슈퍼컴퓨터 5호기 누리온
+  시스템을 이용한 지역해양모델의 병렬 최적화 연구. *정보과학회논문지*, **47**(1), 1–10.
 - Jang, Y.-S., J.-S. Kug, Y.-H. Kim, and **D.-H. Kim**, 2012: Simulation of two types of El Niño
   from different convective parameters. *Asia-Pacific Journal of Atmospheric Sciences.*
 - Ham, Y.-G., J.-S. Kug, D. Kim, Y.-H. Kim, and **D.-H. Kim**, 2012: What controls phase-locking
