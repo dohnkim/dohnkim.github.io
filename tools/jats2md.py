@@ -33,8 +33,13 @@ def esc(t, mode):
 
 
 class Converter:
-    def __init__(self, soup, math, img_prefix, img_map):
+    def __init__(self, soup, math, img_prefix, img_map, id_prefix=""):
         self.s, self.math, self.prefix, self.imgs = soup, math, img_prefix.rstrip("/"), img_map
+        self.idpfx = id_prefix   # JATS id 가 ATMOS_2025_v35n2_263_B2 처럼 길면 떼어낸다
+
+    def aid(self, i):
+        i = i or ""
+        return i[len(self.idpfx):] if self.idpfx and i.startswith(self.idpfx) else i
 
     # ---- 인라인 -------------------------------------------------------
     def inline(self, node, mode=MD):
@@ -55,11 +60,11 @@ class Converter:
             elif n == "xref":
                 out.append(self.xref(c, txt, mode))
             elif n in ("inline-formula", "disp-formula"):
-                out.append(self.formula(c, block=(n == "disp-formula")))
+                out.append(self.formula(c, block=(n == "disp-formula"), mode=mode))
             elif n in ("ext-link", "uri"):
                 href = c.get("xlink:href") or txt
                 out.append(f'<a href="{href}">{txt}</a>' if mode == HTML else f"[{txt}]({href})")
-            elif n == "graphic":
+            elif n in ("graphic", "label"):
                 pass
             else:
                 out.append(txt)
@@ -69,23 +74,50 @@ class Converter:
         txt = re.sub(r"\s+", " ", txt).strip()   # 줄바꿈이 링크 텍스트에 끼면 마크다운이 깨진다
         rt, rid = c.get("ref-type"), (c.get("rid") or "").split()[0] if c.get("rid") else ""
         if rt in ("bibr", "fig", "table") and rid:
+            rid = self.aid(rid)
             return f'<a href="#{rid}">{txt}</a>' if mode == HTML else f"[{txt}](#{rid})"
         return txt  # aff / author-notes 는 본문에서 의미가 없다
 
-    def formula(self, node, block):
+    def formula(self, node, block, mode=MD):
         m = node.find("math")
         mid = m.get("id") if m else None
-        tex = self.math.get(mid)
-        if tex is None:
+        spec = self.math.get(mid)
+        if spec is None:
             raise SystemExit(f"수식 {mid} 의 LaTeX 이 --math 에 없다")
+        if mode == HTML:
+            # 그림 캡션·표 칸은 원시 HTML 덩어리로 나가고, 그 안에서는 goldmark 의
+            # passthrough 가 돌지 않는다. \(…\) 를 넣으면 글자 그대로 찍히고,
+            # 반대로 MathML 을 넣으면 구분자 없이 <math> 만 늘어 verify 검사 4번이
+            # 깨진다. 그래서 이 자리에는 평범한 HTML 대체 표기를 쓴다.
+            if not (isinstance(spec, dict) and spec.get("html")):
+                raise SystemExit(f"수식 {mid} 가 HTML 문맥에 있다. --math 에 "
+                                 f'{{"tex": …, "html": …}} 로 대체 표기를 줘야 한다')
+            return spec["html"]
+        tex = spec["tex"] if isinstance(spec, dict) else spec
         return f"\\[\n{tex}\n\\]" if block else f"\\({tex}\\)"
 
     # ---- 블록 ---------------------------------------------------------
+    def caption(self, node):
+        """<caption> 안이 <p> 인 저널도 있고 <title> 인 저널도 있다."""
+        cap = node.find("caption")
+        if not cap:
+            return ""
+        inner = cap.find(["p", "title"])
+        return re.sub(r"\s+", " ", self.inline(inner, HTML)).strip() if inner else ""
+
+    def imgkey(self, href):
+        """그림 파일명에서 지도용 열쇠를 뽑는다. fmars-10-1309609-g001 -> g001,
+        ATMOS_2025_v35n2_263_f001 -> f001. 마지막 것을 쓴다."""
+        m = re.findall(r"[gf]\d+", href)
+        if not m:
+            raise SystemExit(f"그림 열쇠를 못 찾았다: {href}")
+        return m[-1]
+
     def fig(self, f):
-        fid, label = f.get("id"), f.find("label").get_text(strip=True)
-        cap = self.inline(f.find("caption").find("p"), HTML)
+        fid, label = self.aid(f.get("id")), f.find("label").get_text(strip=True)
+        cap = self.caption(f)
         g = f.find("graphic").get("xlink:href")
-        key = re.search(r"(g\d+)", g).group(1)
+        key = self.imgkey(g)
         src = f"{self.prefix}/{self.imgs[key]}"
         return (f'<figure id="{fid}" class="paper-figure">\n'
                 f'<img src="{src}" alt="{label}" loading="lazy">\n'
@@ -93,8 +125,8 @@ class Converter:
                 f'</figure>')
 
     def table(self, tw):
-        tid, label = tw.get("id"), tw.find("label").get_text(strip=True)
-        cap = self.inline(tw.find("caption").find("p"), HTML)
+        tid, label = self.aid(tw.get("id")), tw.find("label").get_text(strip=True)
+        cap = self.caption(tw)
         def rows_of(parent):
             out = []
             for tr in parent.find_all("tr"):
@@ -106,7 +138,8 @@ class Converter:
                     for k in ("colspan", "rowspan"):
                         if cell.get(k):
                             attr += f' {k}="{cell[k]}"'
-                    cells.append(f"<{cell.name}{attr}>{self.inline(cell, HTML)}</{cell.name}>")
+                    inner = re.sub(r"\s+", " ", self.inline(cell, HTML)).strip()
+                    cells.append(f"<{cell.name}{attr}>{inner}</{cell.name}>")
                 out.append("<tr>" + "".join(cells) + "</tr>")
             return out
 
@@ -157,7 +190,13 @@ class Converter:
         rl = self.s.find("ref-list")
         items = []
         for r in rl.find_all("ref"):
-            cit = r.find("citation")
+            cit = r.find(["citation", "element-citation", "mixed-citation"])
+            ann = cit.find("annotation") if cit else None
+            if ann:
+                # 서지 요소를 쪼개지 않고 통째로 넣는 저널이 있다 (Atmosphere).
+                txt = re.sub(r"\s+", " ", self.inline(ann.find("p"), HTML)).strip()
+                items.append(f'<li id="{self.aid(r.get("id"))}">{txt}</li>')
+                continue
             parts = []
             for c in cit.children:
                 if isinstance(c, str):
@@ -185,7 +224,7 @@ class Converter:
                                  esc(c.get_text(strip=True), HTML))
             txt = re.sub(r"\s+", " ", "".join(parts)).strip()
             txt = txt.replace(" .", ".").replace(" ,", ",").replace("( ", "(").replace(" )", ")")
-            items.append(f'<li id="{r.get("id")}">{txt}</li>')
+            items.append(f'<li id="{self.aid(r.get("id"))}">{txt}</li>')
         return '<ol class="paper-refs">\n' + "\n".join(items) + "\n</ol>"
 
 
@@ -195,17 +234,24 @@ def main():
     ap.add_argument("--img-prefix", required=True)
     ap.add_argument("--img-map", required=True, help="g001=fig001.webp,g002=...")
     ap.add_argument("--math", required=True, help="수식 id -> LaTeX 인 JSON 파일")
+    ap.add_argument("--id-prefix", default="", help="긴 JATS id 에서 떼어낼 접두사")
     a = ap.parse_args()
 
     soup = BeautifulSoup(pathlib.Path(a.xml).read_text(encoding="utf-8"), "xml")
     imgs = dict(kv.split("=", 1) for kv in a.img_map.split(","))
     math = json.loads(pathlib.Path(a.math).read_text(encoding="utf-8"))
-    cv = Converter(soup, math, a.img_prefix, imgs)
+    cv = Converter(soup, math, a.img_prefix, imgs, a.id_prefix)
 
-    out = ["## Abstract", cv.inline(soup.find("abstract").find("p"))]
+    # 국문 저널은 <abstract> 없이 <trans-abstract xml:lang="en"> 만 싣기도 한다.
+    ab = soup.find("abstract") or soup.find("trans-abstract")
+    out = ["## Abstract", cv.inline(ab.find("p"))]
     for sec in soup.find("body").find_all("sec", recursive=False):
         out.append(cv.sec(sec, 2))
-    for sec in soup.find("back").find_all("sec", recursive=False):
+    back = soup.find("back")
+    for ack in back.find_all("ack", recursive=False):
+        out.append("## Acknowledgements")
+        out += [cv.inline(p) for p in ack.find_all("p")]
+    for sec in back.find_all("sec", recursive=False):
         out.append(cv.sec(sec, 2))
     out += ["## References", cv.refs()]
     print("\n\n".join(out))

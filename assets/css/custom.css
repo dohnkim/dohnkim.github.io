@@ -1179,8 +1179,12 @@ img.logo {
 .article-content mtd { text-align: left; }
 .article-content mtd + mtd { padding-left: 1.2em; }
 
-/* 넓은 표는 본문을 밀어내지 말고 자기 안에서 가로로 스크롤한다. */
+/* 넓은 표는 본문을 밀어내지 말고 자기 안에서 가로로 스크롤한다.
+   min-width 를 주지 않으면 표가 폭에 맞춰 찌그러진다 — 9열짜리 Table 1
+   (AI_AGCM) 이 375 px 화면에서 열당 36 px 가 되고, 숫자 칸도 "0.645
+   (0.758)" 처럼 두 줄로 접힌다. 자연 폭을 유지하고 넘치면 스크롤한다. */
 .paper-table__scroll { overflow-x: auto; }
+.paper-table__scroll > table { min-width: max-content; }
 
 /* 긴 블록 수식도 마찬가지. \tag 를 붙이면 KaTeX 이 mtable 로 감싸는데, 그 폭이
    좁은 화면을 넘어서면 문서 전체가 가로로 밀린다. */

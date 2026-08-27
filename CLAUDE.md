@@ -44,45 +44,58 @@ Deployment: pushing to `master` runs `.github/workflows/hugo.yml`, which builds 
 
 **Two Tailwind-preflight regressions are patched in `custom.css`; do not delete them.** Preflight sets `img { display: block }`, which makes the 22 legacy `<center>` blocks left-align their images instead of centering. And the theme's `fixed-fill-blur` header is tinted `bg-primary-200/80` — with cyan as primary that is a bright wash in light mode, and it is transparent enough that body text stays legible through it while scrolling. Both are overridden.
 
-**`markup.goldmark.renderer.unsafe: true` in `hugo.yaml` is load-bearing.** The posts contain 190+ hand-written HTML tags mixed into Markdown — 22 `<center>`, 112 `<br>`, 23 `<img>`, 2 YouTube `<iframe>`, 7 `<table>`, and the 29 `<figure>` blocks of the two reprinted papers. With `unsafe` off, Goldmark strips all of it and the build still succeeds, so the failure is silent. Any change to markup config must be checked by counting rendered tags in `public/`, not by watching for build errors.
+**`markup.goldmark.renderer.unsafe: true` in `hugo.yaml` is load-bearing.** The posts contain 220+ hand-written HTML tags mixed into Markdown — 22 `<center>`, 127 `<br>`, 23 `<img>`, 2 YouTube `<iframe>`, 8 `<table>`, and the 38 `<figure>` blocks of the three reprinted papers. With `unsafe` off, Goldmark strips all of it and the build still succeeds, so the failure is silent. Any change to markup config must be checked by counting rendered tags in `public/`, not by watching for build errors.
 
 **Math is server-side, and `$` is deliberately not a delimiter.** `layouts/_markup/render-passthrough.html` pipes passthrough spans through `transform.ToMath` with `output: mathml`, so pages ship rendered MathML with no runtime JS and no CDN (the old setup loaded MathJax v2 from the long-dead `cdn.mathjax.org`). Only `\(…\)`, `\[…\]` and `$$…$$` are configured as delimiters. `$…$` is intentionally excluded: `WRF_Tutor`, `pyroms`, `ROMS_Tutor` and `N3nino` contain 56 bare `$VAR` shell variables that would be swallowed as math. The only real math in the corpus is 9 spans in `content/posts/MMdata.md`. If you enable `$`, you will silently corrupt four tutorials.
 
-**Two posts are reprinted journal papers, converted by `tools/jats2md.py` and `tools/opr2md.py`.**
-`content/posts/ENSO_WeightedLoss.md` is Kim et al. (2024) in *Frontiers in Marine Science*
-(CC BY 4.0, 11 figures / 4 tables / 12 formulas);
-`content/posts/PINNs_OperatorLearning.md` is 김동훈·문일주 (2025) in *Ocean and Polar Research*
-(CC BY-**NC** 4.0, 12 figures / 2 tables / 6 formulas). Each converter takes a hand-written
-MathML→LaTeX map (`tools/jats/*-math.json`) and there is a re-runnable
-`tools/jats/rebuild-<Slug>.sh` per post that regenerates the body from "## Abstract" down,
-leaving the hand-written front matter and citation notice alone. Five things are load-bearing:
+**Three posts are reprinted journal papers**, converted by `tools/jats2md.py` (JATS XML) and
+`tools/opr2md.py` (a JATS-rendered HTML view):
+
+| post | paper | source | licence |
+|---|---|---|---|
+| `ENSO_WeightedLoss` | Kim et al. (2024), *Frontiers in Marine Science* | `…/xml/nlm` JATS | CC BY 4.0 |
+| `PINNs_OperatorLearning` | 김동훈·문일주 (2025), *Ocean and Polar Research* | `e-opr.org/articles/xml/<key>/` HTML | CC BY-NC 4.0 |
+| `AI_AGCM` | 김동훈·문일주·조민수 (2025), *대기(Atmosphere)* | `j-komes.or.kr/xml/<id>/<id>.xml` JATS | **none stated** — Ⓒ 한국기상학회 |
+
+Each takes a hand-written MathML→LaTeX map (`tools/jats/*-math.json`), and
+`tools/jats/rebuild-<Slug>.sh` regenerates one post's body from "## Abstract" down, leaving the
+hand-written front matter and citation notice alone. What is load-bearing:
 
 - **Never scrape the publisher's reading view without checking the formulas.** Frontiers' `/full`
   HTML ships every equation as an **empty `<span>`** and fills it in with JavaScript, so a scrape
-  loses all the math while looking like it worked. Use `…/xml/nlm` (JATS with MathML) instead.
-  e-opr.org has the opposite shape: its `/articles/xml/<key>/` route is HTML, not XML, but it is
-  server-rendered and *does* carry MathML — that is why `opr2md.py` parses HTML.
+  loses all the math while looking like it worked. e-opr.org is the opposite: its
+  `/articles/xml/<key>/` route is HTML, not XML, but it is server-rendered and *does* carry
+  MathML. KoreaScience (where the `Atmos` DOI resolves) has only a PDF; the JATS is on the
+  society's typesetting host.
 - **Equations go in as LaTeX in `\(…\)` / `\[…\]`, not as raw MathML**, because
   `verify_build.py` check 4 requires delimiter count == rendered `<math>` count.
+- **…except inside raw-HTML blocks, where neither works.** Goldmark does not run passthrough
+  inside a figcaption or table cell, so `\(…\)` prints literally there, and raw MathML would add
+  a `<math>` with no delimiter — both break check 4. For those positions the math map entry must
+  be `{"tex": …, "html": …}` and the converter emits the plain-HTML form (`AI_AGCM` Fig. 3's
+  *Â*<sub>t</sub>). `jats2md.py` refuses to guess.
 - **Square brackets in body text must be escaped as `&#91;`/`&#93;`, never as `\[`/`\]`.** With
   `\[…\]` configured as a math delimiter, escaping the grant number `[RS-2022-00155915, …]` the
-  markdown way turned it into a rendered equation — and the delimiter/`<math>` counts still
-  matched, so check 4 passed. Both converters share `esc()` from `jats2md.py`; do not "simplify"
-  it back.
+  markdown way turned it into a rendered equation — and the counts still matched, so check 4
+  passed. Both converters share `esc()` from `jats2md.py`.
 - **`\tag{n}` needs `\displaystyle` in front of it.** KaTeX wraps a tagged equation in an
   `mtable`, whose MathML default is `displaystyle="false"`, so fractions and summation limits
-  silently shrink to inline size. `opr2md.py` adds both together.
+  silently shrink to inline size.
 - **Stretchy fences cost horizontal space in Chromium.** `\left(`/`\left|` emit
   `<mo fence="true">`, which renders with visible gaps; plain `(`/`|` render tight. Use
-  `\left…\right` only where the content is genuinely tall (a fraction inside brackets), and
-  plain delimiters everywhere else. CSS cannot fix this — padding/margin on the `mo` has no effect.
+  `\left…\right` only where the content is genuinely tall. CSS cannot fix this.
+- **Check the text ratio, and strip tags with `</?[a-zA-Z][^>]*>`, not `<[^>]+>`.** The naive
+  pattern eats everything between a literal `<=48시간` and the next `>` and reports a 0.86 ratio on
+  a faithful conversion. A real conversion lands at ~0.99; anything lower is either genuine loss or
+  a known duplication in the source (OPR repeats every DOI in a `<span class="pub-id">`).
 
-Figures live at `static/images/<Slug>/` as webp pulled from the publisher (the OPR JPEGs were
-re-encoded at quality 88, 3.2 MB → 0.5 MB). `custom.css` carries five rules for these posts
-(`mtd` alignment — Chromium centers MathML table columns unless CSS says otherwise, which mangles
-`\begin{cases}`; horizontal scroll for wide tables *and* for wide `math[display="block"]`, since a
-long tagged equation otherwise pushes the whole document sideways on a phone; figure centering;
-table-footnote size).
+Figures live at `static/images/<Slug>/` as webp. For `AI_AGCM` the publisher's web images are only
+800 px, so the figures came out of the PDF with `pdfimages -all` (1024–2362 px) and were resized to
+1600 px at quality 88; extraction order is Fig. 1–8, confirmed by aspect ratio. `custom.css`
+carries six rules for these posts: `mtd` alignment (Chromium centers MathML table columns unless
+CSS says otherwise, which mangles `\begin{cases}`); horizontal scroll for wide tables and for wide
+`math[display="block"]`; `min-width: max-content` on those tables so they keep their natural width
+instead of being squeezed to 36 px per column on a phone; figure centering; table-footnote size.
 
 **Images are shared under `static/images/`, not page bundles.** Every reference is an absolute `/images/<Post>/file.png`. Page bundles were rejected because `content/posts/AJP.md` uses all four images in `static/images/JuNo/`, which belonged to a different post (`JuNo`, since deleted) — co-location would have broken that. **Do not delete `static/images/JuNo/` just because no post is named JuNo.** Absolute paths also survive permalink changes — the old Jekyll `../assets/images/…` relative scheme was tied to URL depth and broke whenever nesting changed.
 
@@ -148,11 +161,12 @@ Build failures are not the risk here; silent content loss is. After touching mar
   Grep that log for `duplicate target path` (two posts with the same title produce the same
   `/entry/` alias and Hugo silently keeps one) and for `math render failed`.
 - `content/posts/tistory/` should be 54 files and there should be no drafts anywhere in `content/`.
-- Baselines: **158 pages, 164 aliases, 143 image files, 0 unreferenced images**.
-  The twelve original posts carry `<center>` 22, `<br>` 112, `<iframe>` 2, `<table>` 7,
-  `<figure>` 29, `<math>` 27 — check those against the originals only, not the whole tree, since
-  imported posts add their own. Of those, the two reprinted papers account for `<figure>` 29
-  (15 + 14), `<table>` 6 (4 + 2) and `<math>` 18 (12 + 6).
+- Baselines: **163 pages, 166 aliases, 151 image files, 0 unreferenced images**.
+  The thirteen original posts carry `<center>` 22, `<br>` 127, `<iframe>` 2, `<table>` 8,
+  `<figure>` 38, `<math>` 27 — check those against the originals only, not the whole tree, since
+  imported posts add their own. Of those, the three reprinted papers account for `<figure>` 38
+  (15 + 14 + 9), `<table>` 7 (4 + 2 + 1) and `<math>` 18 (12 + 6 + 0 — the Atmosphere paper's one
+  formula sits in a figure caption and is rendered as plain HTML, see below).
 - Compare each converted post's plain-text length against its backup HTML's; below ~0.97 means the
   parser ate something. This is the only check that catches silent body loss in the 190 posts of
   broken 2004-era markup.
