@@ -47,7 +47,7 @@ jobs:
 
       - uses: actions/configure-pages@v5
 
-      # baseURL deliberately comes from hugo.yaml (https://blog.dhkim.info/)
+      # baseURL deliberately comes from hugo.yaml (https://dhkim.info/)
       # rather than the Pages output, so the custom domain is always used.
       - name: Build
         # --gc 는 쓰지 않은 리소스 캐시를 정리한다. 지금은 이미지 처리를 하지 않아
