@@ -188,10 +188,10 @@ Build failures are not the risk here; silent content loss is. After touching mar
   `/entry/` alias and Hugo silently keeps one) and for `math render failed`.
 - `content/posts/tistory/` should be 54 files and there should be no drafts anywhere in `content/`.
 - Baselines: **165 pages, 166 aliases, 160 image files, 0 unreferenced images**.
-  The sixteen original posts carry `<center>` 22, `<br>` 129, `<iframe>` 2, `<table>` 14,
+  The sixteen original posts carry `<center>` 22, `<br>` 128, `<iframe>` 2, `<table>` 14,
   `<figure>` 53, `<math>` 27 — check those against the originals only, not the whole tree, since
   imported posts add their own. Of those, the three reprinted papers account for `<figure>` 38
-  (15 + 14 + 9), `<table>` 7 (4 + 2 + 1) — `OceanData_AX` adds `<figure>` 4 and `<table>` 3, and `AI_FoundationModel` `<figure>` 11, `<table>` 3 and `<br>` 2, on top — and `<math>` 18 (12 + 6 + 0 — the Atmosphere paper's one
+  (15 + 14 + 9), `<table>` 7 (4 + 2 + 1) — `OceanData_AX` adds `<figure>` 4 and `<table>` 3, and `AI_FoundationModel` `<figure>` 11, `<table>` 3 and `<br>` 1, on top — and `<math>` 18 (12 + 6 + 0 — the Atmosphere paper's one
   formula sits in a figure caption and is rendered as plain HTML, see below).
 - Compare each converted post's plain-text length against its backup HTML's; below ~0.97 means the
   parser ate something. This is the only check that catches silent body loss in the 190 posts of

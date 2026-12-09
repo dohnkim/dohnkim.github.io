@@ -10,12 +10,11 @@ slug: "AI_FoundationModel"
 
 What Defines an Atmosphere-Ocean AI Foundation Model? Requirements and Design Principles
 
-김동훈<sup>1)</sup>, 문일주<sup>1),2)\*</sup>, 임서현<sup>2)</sup>
+김동훈<sup>1)</sup>, 문일주<sup>1),2)</sup>, 임서현<sup>2)</sup>
 (Dong-Hoon Kim, Il-Ju Moon, Seo-Hyeon Im)
 
 <sup>1)</sup> 국립제주대학교 태풍연구센터<br>
-<sup>2)</sup> 한국태풍연구소<br>
-\* 교신저자: 문일주, ijmoon@jejunu.ac.kr
+<sup>2)</sup> 한국태풍연구소
 
 > 아래는 다음 논문의 전문입니다.
 >
