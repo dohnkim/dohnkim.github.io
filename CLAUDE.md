@@ -71,6 +71,20 @@ the publisher dropped, come from the author's submitted manuscript (`.docx`). Th
 reproduction without the agency's prior consent; the author obtained it. Its `~` ranges are written
 `\~` (see below).
 
+A fifth, `AI_FoundationModel` — 김동훈·문일주·임서현 (2026), *대기(Atmosphere)* **36**(4), 393–414,
+doi:10.14191/Atmos.2026.36.4.393, Ⓒ 한국기상학회 like `AI_AGCM` — was also converted without these
+tools, because when it was posted (2026-12) `j-komes.or.kr` had no JATS for 36(4) yet. The
+characters come from the published PDF (`pdftotext -bbox-layout`, body = the 211 pt column blocks,
+captions = the full-width blocks); spacing, paragraph breaks and sub/superscripts come from the
+author's final manuscript (`ATMOS-26-0017_F.docx`) by character alignment, because the PDF carries no
+line-end spaces and its justified Korean lines contain spurious letter-spacing gaps (`시 간 표현`).
+Where the two disagree the PDF wins: the proofs reworded sentences, added footnote 1, renumbered
+`(i)` lists as `1)`, set en dashes as hyphens and ranges as `~`, and reformatted every reference
+(abbreviated journals, `and Coauthors`, `———` for a repeated author). Tables 1–2 are the manuscript
+tables with those dash changes; the appendix glossary is published in English and was read from the
+PDF. Neither source file is in the repo, so the post cannot be rebuilt from it. **Once 36(4) appears
+on `j-komes.or.kr`, regenerate it with `jats2md.py`** like `AI_AGCM` and diff against this version.
+
 What is load-bearing:
 
 - **Never scrape the publisher's reading view without checking the formulas.** Frontiers' `/full`
@@ -128,7 +142,7 @@ of the official backup, 180 survived triage and were imported as drafts, and the
 the other 126 were deleted (they are in git history, and `tools/tistory/` can regenerate any of them
 from the backup zip). They are a subdirectory of `posts/` with no `_index.md`, so the section is
 still `posts` and URLs/`mainSections` are unaffected. Their images are namespaced at `static/images/tistory/<tistory-id>/` — **the
-`/images/<Slug>/` convention above applies only to the 15 original posts**; imported slugs are Korean
+`/images/<Slug>/` convention above applies only to the 16 original posts**; imported slugs are Korean
 and may be renamed when the author publishes them, which would orphan slug-named image dirs.
 Every imported post carries `aliases: ["/<id>/", "/entry/<slug>/"]`, and they are live: `www.dhkim.info`
 used to be the Tistory blog and now redirects here, so old Tistory URLs land on the imported post. The importer is
@@ -173,11 +187,11 @@ Build failures are not the risk here; silent content loss is. After touching mar
   Grep that log for `duplicate target path` (two posts with the same title produce the same
   `/entry/` alias and Hugo silently keeps one) and for `math render failed`.
 - `content/posts/tistory/` should be 54 files and there should be no drafts anywhere in `content/`.
-- Baselines: **164 pages, 166 aliases, 152 image files, 0 unreferenced images**.
-  The fifteen original posts carry `<center>` 22, `<br>` 127, `<iframe>` 2, `<table>` 11,
-  `<figure>` 42, `<math>` 27 — check those against the originals only, not the whole tree, since
+- Baselines: **165 pages, 166 aliases, 160 image files, 0 unreferenced images**.
+  The sixteen original posts carry `<center>` 22, `<br>` 129, `<iframe>` 2, `<table>` 14,
+  `<figure>` 53, `<math>` 27 — check those against the originals only, not the whole tree, since
   imported posts add their own. Of those, the three reprinted papers account for `<figure>` 38
-  (15 + 14 + 9), `<table>` 7 (4 + 2 + 1) — `OceanData_AX` adds `<figure>` 4 and `<table>` 3 on top — and `<math>` 18 (12 + 6 + 0 — the Atmosphere paper's one
+  (15 + 14 + 9), `<table>` 7 (4 + 2 + 1) — `OceanData_AX` adds `<figure>` 4 and `<table>` 3, and `AI_FoundationModel` `<figure>` 11, `<table>` 3 and `<br>` 2, on top — and `<math>` 18 (12 + 6 + 0 — the Atmosphere paper's one
   formula sits in a figure caption and is rendered as plain HTML, see below).
 - Compare each converted post's plain-text length against its backup HTML's; below ~0.97 means the
   parser ate something. This is the only check that catches silent body loss in the 190 posts of

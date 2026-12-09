@@ -59,6 +59,10 @@ aliases: ["/notice/69/", "/notice/70/", "/notice/71/"]
 
 ## 논문
 
+- **김동훈**, 문일주, 임서현, 2026: 대기·해양 AI 파운데이션 모델은 무엇을 갖추어야 하는가.
+  *대기(Atmosphere)*, **36**(4), 393–414.
+  [doi:10.14191/Atmos.2026.36.4.393](https://doi.org/10.14191/Atmos.2026.36.4.393)
+  — [전문 읽기](/2026/11/AI_FoundationModel/)
 - Jung, H., I.-J. Moon, **D.-H. Kim**, and J. Lee, 2025: Automated tropical cyclone intensity
   estimation through integration of historical information and self-diagnosis using AI models.
   *IEEE Transactions on Geoscience and Remote Sensing.*
