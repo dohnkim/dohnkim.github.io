@@ -17,3 +17,6 @@
 
 # 파이썬 도구 실행 부산물 (tools/opr2md.py 가 tools/jats2md.py 를 import 한다)
 __pycache__/
+
+# 논문 PDF·원고 등 재수록 원본 (저작권 자료라 커밋하지 않는다)
+/docs/
