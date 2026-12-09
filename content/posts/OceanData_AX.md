@@ -18,7 +18,7 @@ slug: "OceanData_AX"
 > 「해양관측 뉴스레터」 2026년 2분기, 해양수산부 국립해양조사원, 17–20쪽 (최신 해양분야 동향 · 해양분야 정책 및 기술 동향).
 > [국회전자도서관 소장 정보](https://dl.nanet.go.kr/search/searchInnerDetail.do?searchType=INNER_SEARCH&resultType=INNER_SEARCH_DETAIL&searchMehtod=L&searchClass=S&controlNo=KINX2026183856&queryText=&prevQueryText=SERL1201400357%3AALL_NI_TOC%3AAND&zone=&fieldText=&prevPubYearFieldText=&languageCode=&synonymYn=&refineSearchYn=&ddcPopSearchYn=&pageNum=&pageSize=&orderBy=&topMainMenuCode=&topSubMenuCode=&totalSize=0&totalSizeByMenu=0&seqNo=&hanjaYn=Y&knowPub=&isdb=&isdbsvc=&tt1=&down=&frgnLangMtrlYn=&targetLangCode=&checkedDbIdList=&baseDbId=&selectedDbIndexIdList=&caller=&asideState=&dpBranch=ALL&journalKind=&degreeDiv=&searchQuery=SERL1201400357)
 >
-> 2026년 7월 30일 발행. 본문은 발간본을 따랐으며, 국립해양조사원의 허락을 받아 옮겼습니다.
+> 2026년 7월 30일 발행. 본문은 발간본을 따랐습니다.
 > 발간본에서 빠진 본문 인용 번호와 참고문헌은 저자가 제출한 원고에서 되살렸고,
 > 발간본의 명백한 오탈자 한 곳("필수되어")은 원고에 따라 바로잡았습니다.
 
