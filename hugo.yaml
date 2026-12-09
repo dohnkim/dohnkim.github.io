@@ -1,7 +1,7 @@
 # 2026-08-26: 정식 주소를 apex 로 옮겼다. www 는 GitHub 이 apex 로 301 하고,
 # blog.dhkim.info 는 Cloudflare Redirect Rule 이 경로를 보존하며 여기로 넘긴다.
 baseURL: "https://dhkim.info/"
-title: "NWP & NNN"
+title: "NWP & MLWP"
 theme: "blowfish"
 
 # 테마가 config/_default/languages.en.toml 을 들고 있어서, 명시하지 않으면
@@ -14,7 +14,7 @@ languages:
     locale: "ko-kr"
     label: "한국어"
     weight: 1
-    title: "NWP & NNN"
+    title: "NWP & MLWP"
     params:
       displayName: "KO"
       isoCode: "ko"
@@ -84,7 +84,7 @@ params:
   autoSwitchAppearance: true
 
   logo: "img/logo.png"
-  description: "Numerical Weather Prediction & Nature Neural Network"
+  description: "Numerical Weather Prediction & Machine Learning Weather Prediction"
   dateFormat: "2006년 1월 2일"
 
   # -- 기능 --

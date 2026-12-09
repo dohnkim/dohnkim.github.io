@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-`dohnkim.github.io` — a Korean-language Hugo blog ("NWP & NNN", Numerical Weather Prediction & Nature Neural Network) published to GitHub Pages at https://dhkim.info (`static/CNAME`, `baseURL` in `hugo.yaml`). Since
+`dohnkim.github.io` — a Korean-language Hugo blog ("NWP & MLWP", Numerical Weather Prediction & Machine Learning Weather Prediction) published to GitHub Pages at https://dhkim.info (`static/CNAME`, `baseURL` in `hugo.yaml`). Since
 2026-08-26 the apex is canonical: `www.dhkim.info` is 301'd to it by GitHub Pages and
 `blog.dhkim.info` (the original address) by a Cloudflare Redirect Rule that keeps the path. Write
 self-links as root-relative paths, never with a host. Content is long-form technical tutorials on ocean/atmosphere models (ROMS, FVCOM, WRF, pyroms) and ML (RNN, PyTorch).
